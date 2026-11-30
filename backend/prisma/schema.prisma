@@ -1,0 +1,133 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum BugEnvironment {
+  DEVELOPMENT
+  QA
+  PRODUCTION
+}
+
+enum BugSeverity {
+  CRITICAL
+  HIGH
+  MEDIUM
+  LOW
+}
+
+enum BugPriority {
+  P1
+  P2
+  P3
+  P4
+}
+
+enum BugStatus {
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+  REOPENED
+}
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  reportedBugs       Bug[]           @relation("BugReporter")
+  assignedBugs       Bug[]           @relation("BugAssignee")
+  comments           Comment[]
+  activities         BugActivity[]
+  projectMemberships ProjectMember[]
+}
+
+model Project {
+  id          String   @id @default(uuid())
+  name        String   @unique
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  bugs    Bug[]
+  members ProjectMember[]
+}
+
+model ProjectMember {
+  id        String   @id @default(uuid())
+  projectId String
+  userId    String
+  createdAt DateTime @default(now())
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([projectId, userId])
+}
+
+model Bug {
+  id                String         @id @default(uuid())
+  title             String
+  description       String
+  projectId         String
+  environment       BugEnvironment
+  severity          BugSeverity
+  priority          BugPriority
+  status            BugStatus      @default(OPEN)
+  assigneeId        String?
+  reporterId        String
+  resolutionDetails String?
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
+
+  project    Project       @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  assignee   User?         @relation("BugAssignee", fields: [assigneeId], references: [id])
+  reporter   User          @relation("BugReporter", fields: [reporterId], references: [id])
+  comments   Comment[]
+  activities BugActivity[]
+
+  @@index([projectId])
+  @@index([assigneeId])
+  @@index([reporterId])
+  @@index([status])
+  @@index([severity])
+  @@index([priority])
+}
+
+model Comment {
+  id        String   @id @default(uuid())
+  bugId     String
+  authorId  String
+  content   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  bug    Bug  @relation(fields: [bugId], references: [id], onDelete: Cascade)
+  author User @relation(fields: [authorId], references: [id])
+
+  @@index([bugId])
+}
+
+model BugActivity {
+  id        String   @id @default(uuid())
+  bugId     String
+  userId    String
+  field     String
+  oldValue  String?
+  newValue  String?
+  createdAt DateTime @default(now())
+
+  bug  Bug  @relation(fields: [bugId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([bugId])
+}

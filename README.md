@@ -54,16 +54,3 @@ cd backend && npm test    # Vitest unit/integration tests (Prisma mocked — no 
 cd frontend && npm test   # Vitest + React Testing Library component tests
 ```
 
-## Development roadmap
-
-This project was built incrementally:
-
-- [x] **Phase 1** — Project setup, folder structure, PostgreSQL config, Prisma schema.
-- [x] **Phase 2** — Authentication (register/login, JWT, protected routes).
-- [x] **Phase 3** — Dashboard UI and backend statistics APIs.
-- [x] **Phase 4** — Bug creation, listing, editing, deletion.
-- [x] **Phase 5** — Bug details, comments, activity timeline.
-- [x] **Phase 6** — Project and user management.
-- [x] **Phase 7** — Testing, validation, bug fixing, UI polish.
-
-**Known gap:** this environment has no Docker/PostgreSQL, so the app has only been verified via `npm run build` (type-checking + production bundles) and the automated test suites (Prisma mocked). Nobody has clicked through the running app in a browser yet — do that once Postgres is up locally, per the Local Setup steps above.

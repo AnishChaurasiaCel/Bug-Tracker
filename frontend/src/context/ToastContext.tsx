@@ -42,7 +42,9 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             key={toast.id}
             role={toast.kind === 'error' ? 'alert' : 'status'}
             className={`pointer-events-auto flex items-start gap-2 rounded-md border px-3 py-2.5 shadow-sm ${
-              toast.kind === 'error' ? 'border-red-200 bg-red-50 text-red-800' : 'border-green-200 bg-green-50 text-green-800'
+              toast.kind === 'error'
+                ? 'border-toast-error-line bg-toast-error text-toast-error-fg'
+                : 'border-toast-success-line bg-toast-success text-toast-success-fg'
             }`}
           >
             {toast.kind === 'error' ? (

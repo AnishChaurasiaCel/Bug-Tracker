@@ -2,15 +2,15 @@ import { BugSeverity } from '../types';
 import { SEVERITY_LABELS } from '../utils/bugDisplay';
 
 const SEVERITY_CLASSES: Record<BugSeverity, string> = {
-  CRITICAL: 'bg-red-50 text-red-700',
-  HIGH: 'bg-orange-50 text-orange-700',
-  MEDIUM: 'bg-yellow-50 text-yellow-700',
-  LOW: 'bg-gray-100 text-gray-600',
+  CRITICAL: 'border-badge-critical-line bg-badge-critical text-badge-critical-fg',
+  HIGH: 'border-badge-high-line bg-badge-high text-badge-high-fg',
+  MEDIUM: 'border-badge-medium-line bg-badge-medium text-badge-medium-fg',
+  LOW: 'border-badge-low-line bg-badge-low text-badge-low-fg',
 };
 
 export default function SeverityBadge({ severity }: { severity: BugSeverity }) {
   return (
-    <span className={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${SEVERITY_CLASSES[severity]}`}>
+    <span className={`inline-flex rounded-full border px-2 py-0.5 text-xs font-medium ${SEVERITY_CLASSES[severity]}`}>
       {SEVERITY_LABELS[severity]}
     </span>
   );

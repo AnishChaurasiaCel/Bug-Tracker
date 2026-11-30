@@ -33,11 +33,11 @@ export default function ProjectsPage() {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-center justify-between">
-        <h1 className="text-lg font-semibold text-gray-900">Projects</h1>
+        <h1 className="text-lg font-semibold text-fg">Projects</h1>
         <button
           type="button"
           onClick={() => setFormModal({ mode: 'create' })}
-          className="flex items-center gap-1.5 rounded-md bg-gray-900 px-3 py-2 text-sm font-medium text-white hover:bg-gray-800"
+          className="flex items-center gap-1.5 rounded-md bg-accent px-3 py-2 text-sm font-medium text-accent-fg hover:bg-accent-hover"
         >
           <Plus size={16} />
           New project
@@ -45,9 +45,9 @@ export default function ProjectsPage() {
       </div>
 
       {status === 'loading' || status === 'idle' ? (
-        <p className="text-sm text-gray-500">Loading projects…</p>
+        <p className="text-sm text-fg-subtle">Loading projects…</p>
       ) : status === 'error' ? (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-fg-danger">
           {error}
         </p>
       ) : projects.length === 0 ? (
@@ -55,14 +55,14 @@ export default function ProjectsPage() {
       ) : (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((project) => (
-            <div key={project.id} className="flex flex-col justify-between rounded-lg border border-gray-200 bg-white p-4">
+            <div key={project.id} className="flex flex-col justify-between rounded-lg border border-line bg-surface p-4 shadow-sm">
               <div>
-                <Link to={`/projects/${project.id}`} className="text-sm font-semibold text-gray-900 hover:underline">
+                <Link to={`/projects/${project.id}`} className="text-sm font-semibold text-fg hover:text-primary hover:underline">
                   {project.name}
                 </Link>
-                {project.description && <p className="mt-1 line-clamp-2 text-sm text-gray-500">{project.description}</p>}
+                {project.description && <p className="mt-1 line-clamp-2 text-sm text-fg-subtle">{project.description}</p>}
               </div>
-              <div className="mt-4 flex items-center justify-between text-xs text-gray-500">
+              <div className="mt-4 flex items-center justify-between text-xs text-fg-subtle">
                 <span>
                   {project._count.bugs} bug{project._count.bugs === 1 ? '' : 's'} · {project._count.members} member
                   {project._count.members === 1 ? '' : 's'}
@@ -70,7 +70,7 @@ export default function ProjectsPage() {
                 <button
                   type="button"
                   onClick={() => setFormModal({ mode: 'edit', project })}
-                  className="font-medium text-gray-600 hover:text-gray-900"
+                  className="font-medium text-fg-muted hover:text-fg"
                 >
                   Edit
                 </button>

@@ -73,12 +73,12 @@ export default function ProjectDetailsPage() {
   }
 
   if (status === 'loading' || status === 'idle') {
-    return <p className="text-sm text-gray-500">Loading project…</p>;
+    return <p className="text-sm text-fg-subtle">Loading project…</p>;
   }
 
   if (status === 'error' || !project) {
     return (
-      <p role="alert" className="text-sm text-red-600">
+      <p role="alert" className="text-sm text-fg-danger">
         {error}
       </p>
     );
@@ -90,19 +90,19 @@ export default function ProjectDetailsPage() {
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <Link to="/projects" className="mb-3 inline-flex items-center gap-1 text-sm text-gray-500 hover:text-gray-700">
+        <Link to="/projects" className="mb-3 inline-flex items-center gap-1 text-sm text-fg-subtle hover:text-primary">
           <ArrowLeft size={14} />
           Back to projects
         </Link>
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h1 className="text-xl font-semibold text-gray-900">{project.name}</h1>
-            {project.description && <p className="mt-1 text-sm text-gray-600">{project.description}</p>}
+            <h1 className="text-xl font-semibold text-fg">{project.name}</h1>
+            {project.description && <p className="mt-1 text-sm text-fg-muted">{project.description}</p>}
           </div>
           <button
             type="button"
             onClick={() => setShowEditModal(true)}
-            className="flex items-center gap-1.5 rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50"
+            className="flex items-center gap-1.5 rounded-md border border-line-strong px-3 py-1.5 text-sm font-medium text-fg-muted hover:bg-surface-hover"
           >
             <Pencil size={14} />
             Edit
@@ -110,36 +110,36 @@ export default function ProjectDetailsPage() {
         </div>
       </div>
 
-      <div className="rounded-lg border border-gray-200 bg-white p-4">
+      <div className="rounded-lg border border-line bg-surface p-4 shadow-sm">
         <div className="flex items-center justify-between">
-          <h2 className="text-sm font-semibold text-gray-900">Bugs</h2>
+          <h2 className="text-sm font-semibold text-fg">Bugs</h2>
           <button
             type="button"
             onClick={() => navigate(`/bugs?projectId=${project.id}`)}
-            className="text-sm font-medium text-gray-900 underline"
+            className="text-sm font-medium text-primary underline hover:text-primary-hover"
           >
             View {project._count.bugs} bug{project._count.bugs === 1 ? '' : 's'}
           </button>
         </div>
       </div>
 
-      <div className="rounded-lg border border-gray-200 bg-white p-4">
-        <h2 className="mb-3 text-sm font-semibold text-gray-900">Team members</h2>
+      <div className="rounded-lg border border-line bg-surface p-4 shadow-sm">
+        <h2 className="mb-3 text-sm font-semibold text-fg">Team members</h2>
         {project.members.length === 0 ? (
-          <p className="mb-4 text-sm text-gray-500">No members yet.</p>
+          <p className="mb-4 text-sm text-fg-subtle">No members yet.</p>
         ) : (
-          <ul className="mb-4 flex flex-col divide-y divide-gray-100">
+          <ul className="mb-4 flex flex-col divide-y divide-line">
             {project.members.map((member) => (
               <li key={member.id} className="flex items-center justify-between py-2">
                 <div>
-                  <p className="text-sm font-medium text-gray-900">{member.user.name}</p>
-                  <p className="text-xs text-gray-500">{member.user.email}</p>
+                  <p className="text-sm font-medium text-fg">{member.user.name}</p>
+                  <p className="text-xs text-fg-subtle">{member.user.email}</p>
                 </div>
                 <button
                   type="button"
                   disabled={removingUserId === member.userId}
                   onClick={() => handleRemoveMember(member.userId)}
-                  className="text-gray-400 hover:text-red-600 disabled:opacity-50"
+                  className="text-fg-subtle hover:text-fg-danger disabled:opacity-50"
                   aria-label={`Remove ${member.user.name}`}
                 >
                   <X size={16} />
@@ -153,7 +153,7 @@ export default function ProjectDetailsPage() {
           <select
             value={selectedUserId}
             onChange={(e) => setSelectedUserId(e.target.value)}
-            className="flex-1 rounded-md border border-gray-300 px-3 py-1.5 text-sm focus:border-gray-500 focus:outline-none"
+            className="flex-1 rounded-md border border-line-strong bg-surface px-3 py-1.5 text-sm text-fg focus:border-focus focus:outline-none focus:ring-1 focus:ring-focus"
           >
             <option value="">Select a user to add…</option>
             {availableUsers.map((user) => (
@@ -166,7 +166,7 @@ export default function ProjectDetailsPage() {
             type="button"
             disabled={!selectedUserId || isAddingMember}
             onClick={handleAddMember}
-            className="flex items-center gap-1.5 rounded-md bg-gray-900 px-3 py-1.5 text-sm font-medium text-white hover:bg-gray-800 disabled:opacity-50"
+            className="flex items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-sm font-medium text-accent-fg hover:bg-accent-hover disabled:opacity-50"
           >
             <UserPlus size={14} />
             Add

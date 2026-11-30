@@ -1,14 +1,30 @@
 import { BugPriority, BugStatus } from '../types';
+import { ResolvedTheme } from './theme';
 
 // Validated against the dataviz skill's categorical-palette checker (chroma floor,
-// CVD adjacent-pair separation, lightness band) for 5 slots on a light surface.
-export const STATUS_COLORS: Record<BugStatus, string> = {
-  OPEN: '#2a78d6',
-  IN_PROGRESS: '#eda100',
-  RESOLVED: '#008300',
-  CLOSED: '#4a3aa7',
-  REOPENED: '#e34948',
+// CVD adjacent-pair separation, lightness band) for 5 slots. The `light` ramp is
+// tuned for a white surface; `dark` keeps the same hue order but lifts lightness
+// so each slot stays legible on the dark surface token.
+export const STATUS_COLORS: Record<ResolvedTheme, Record<BugStatus, string>> = {
+  light: {
+    OPEN: '#2563eb',
+    IN_PROGRESS: '#d97706',
+    RESOLVED: '#059669',
+    CLOSED: '#7c3aed',
+    REOPENED: '#e11d48',
+  },
+  dark: {
+    OPEN: '#60a5fa',
+    IN_PROGRESS: '#fbbf24',
+    RESOLVED: '#34d399',
+    CLOSED: '#a78bfa',
+    REOPENED: '#fb7185',
+  },
 };
+
+export function getStatusColors(theme: ResolvedTheme): Record<BugStatus, string> {
+  return STATUS_COLORS[theme];
+}
 
 export const STATUS_LABELS: Record<BugStatus, string> = {
   OPEN: 'Open',
@@ -18,13 +34,28 @@ export const STATUS_LABELS: Record<BugStatus, string> = {
   REOPENED: 'Reopened',
 };
 
-// Single-hue sequential ramp (light -> dark), ordinal: darker = more urgent.
-export const PRIORITY_COLORS: Record<BugPriority, string> = {
-  P4: '#86b6ef',
-  P3: '#3987e5',
-  P2: '#1c5cab',
-  P1: '#0d366b',
+// Single-hue sequential ramp, ordinal: the most urgent slot carries the most
+// salience against its own surface. On a light surface that means darker =
+// more urgent; on a dark surface the ramp is inverted (lighter = more urgent),
+// otherwise P1 would recede into the background.
+export const PRIORITY_COLORS: Record<ResolvedTheme, Record<BugPriority, string>> = {
+  light: {
+    P4: '#a5b4fc',
+    P3: '#6366f1',
+    P2: '#4338ca',
+    P1: '#312e81',
+  },
+  dark: {
+    P4: '#4338ca',
+    P3: '#6366f1',
+    P2: '#a5b4fc',
+    P1: '#e0e7ff',
+  },
 };
+
+export function getPriorityColors(theme: ResolvedTheme): Record<BugPriority, string> {
+  return PRIORITY_COLORS[theme];
+}
 
 export const PRIORITY_LABELS: Record<BugPriority, string> = {
   P1: 'P1 - Critical',

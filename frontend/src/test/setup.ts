@@ -1,11 +1,24 @@
-import { afterEach } from 'vitest';
+import { afterEach, beforeEach } from 'vitest';
 import { cleanup } from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
+import { installMatchMedia, resetMatchMedia } from './matchMedia';
 
 // Without `test.globals = true`, Testing Library's automatic afterEach cleanup
 // doesn't register itself, so unmount explicitly to avoid DOM leaking across tests.
 afterEach(() => {
   cleanup();
+});
+
+beforeEach(() => {
+  installMatchMedia();
+});
+
+// Theme state lives on <html> and in localStorage, so reset both between tests.
+afterEach(() => {
+  resetMatchMedia();
+  localStorage.clear();
+  document.documentElement.classList.remove('dark');
+  document.documentElement.style.colorScheme = '';
 });
 
 // jsdom has no ResizeObserver; Recharts' ResponsiveContainer needs one to exist.

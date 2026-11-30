@@ -37,47 +37,47 @@ export default function UserFormModal({ mode, user, onClose, onSuccess }: UserFo
   }
 
   return (
-    <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/30 px-4" role="dialog" aria-modal="true">
-      <div className="w-full max-w-sm rounded-lg bg-white p-5 shadow-lg">
-        <h2 className="mb-4 text-base font-semibold text-gray-900">{mode === 'create' ? 'New user' : 'Edit user'}</h2>
+    <div className="fixed inset-0 z-40 flex items-center justify-center bg-overlay/50 px-4" role="dialog" aria-modal="true">
+      <div className="w-full max-w-sm rounded-lg border border-line bg-surface p-5 shadow-xl">
+        <h2 className="mb-4 text-base font-semibold text-fg">{mode === 'create' ? 'New user' : 'Edit user'}</h2>
         <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
           <label className="block text-sm">
-            <span className="mb-1 block font-medium text-gray-700">Name</span>
+            <span className="mb-1 block font-medium text-fg-muted">Name</span>
             <input
               type="text"
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-gray-500 focus:outline-none"
+              className="w-full rounded-md border border-line-strong bg-surface px-3 py-2 text-sm text-fg placeholder:text-fg-subtle focus:border-focus focus:outline-none focus:ring-1 focus:ring-focus"
             />
           </label>
           <label className="block text-sm">
-            <span className="mb-1 block font-medium text-gray-700">Email</span>
+            <span className="mb-1 block font-medium text-fg-muted">Email</span>
             <input
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-gray-500 focus:outline-none"
+              className="w-full rounded-md border border-line-strong bg-surface px-3 py-2 text-sm text-fg placeholder:text-fg-subtle focus:border-focus focus:outline-none focus:ring-1 focus:ring-focus"
             />
           </label>
           {mode === 'create' && (
             <label className="block text-sm">
-              <span className="mb-1 block font-medium text-gray-700">Password</span>
+              <span className="mb-1 block font-medium text-fg-muted">Password</span>
               <input
                 type="password"
                 required
                 minLength={8}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-gray-500 focus:outline-none"
+                className="w-full rounded-md border border-line-strong bg-surface px-3 py-2 text-sm text-fg placeholder:text-fg-subtle focus:border-focus focus:outline-none focus:ring-1 focus:ring-focus"
               />
-              <span className="mt-1 block text-xs text-gray-500">At least 8 characters.</span>
+              <span className="mt-1 block text-xs text-fg-subtle">At least 8 characters.</span>
             </label>
           )}
 
           {status === 'error' && (
-            <p role="alert" className="text-sm text-red-600">
+            <p role="alert" className="text-sm text-fg-danger">
               {error}
             </p>
           )}
@@ -87,14 +87,14 @@ export default function UserFormModal({ mode, user, onClose, onSuccess }: UserFo
               type="button"
               onClick={onClose}
               disabled={status === 'loading'}
-              className="rounded-md px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100 disabled:opacity-50"
+              className="rounded-md px-3 py-1.5 text-sm font-medium text-fg-muted hover:bg-surface-hover disabled:opacity-50"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={status === 'loading'}
-              className="rounded-md bg-gray-900 px-3 py-1.5 text-sm font-medium text-white hover:bg-gray-800 disabled:opacity-50"
+              className="rounded-md bg-accent px-3 py-1.5 text-sm font-medium text-accent-fg hover:bg-accent-hover disabled:opacity-50"
             >
               {status === 'loading' ? 'Saving…' : mode === 'create' ? 'Create user' : 'Save changes'}
             </button>

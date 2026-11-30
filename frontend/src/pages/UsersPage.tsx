@@ -48,11 +48,11 @@ export default function UsersPage() {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-center justify-between">
-        <h1 className="text-lg font-semibold text-gray-900">Users</h1>
+        <h1 className="text-lg font-semibold text-fg">Users</h1>
         <button
           type="button"
           onClick={() => setFormModal({ mode: 'create' })}
-          className="flex items-center gap-1.5 rounded-md bg-gray-900 px-3 py-2 text-sm font-medium text-white hover:bg-gray-800"
+          className="flex items-center gap-1.5 rounded-md bg-accent px-3 py-2 text-sm font-medium text-accent-fg hover:bg-accent-hover"
         >
           <Plus size={16} />
           New user
@@ -60,17 +60,17 @@ export default function UsersPage() {
       </div>
 
       {status === 'loading' || status === 'idle' ? (
-        <p className="text-sm text-gray-500">Loading users…</p>
+        <p className="text-sm text-fg-subtle">Loading users…</p>
       ) : status === 'error' ? (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-fg-danger">
           {error}
         </p>
       ) : users.length === 0 ? (
         <EmptyState icon={UsersIcon} title="No users yet" description="Create the first user account to get started." />
       ) : (
-        <div className="overflow-hidden rounded-lg border border-gray-200 bg-white">
+        <div className="overflow-hidden rounded-lg border border-line bg-surface shadow-sm">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-gray-200 bg-gray-50 text-xs uppercase tracking-wide text-gray-500">
+            <thead className="border-b border-line bg-surface-muted text-xs uppercase tracking-wide text-fg-subtle">
               <tr>
                 <th className="px-4 py-2.5 font-medium">Name</th>
                 <th className="px-4 py-2.5 font-medium">Email</th>
@@ -79,27 +79,29 @@ export default function UsersPage() {
                 <th className="px-4 py-2.5 font-medium" />
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100">
+            <tbody className="divide-y divide-line">
               {users.map((user) => (
-                <tr key={user.id} className="hover:bg-gray-50">
-                  <td className="px-4 py-2.5 font-medium text-gray-900">{user.name}</td>
-                  <td className="px-4 py-2.5 text-gray-600">{user.email}</td>
+                <tr key={user.id} className="hover:bg-surface-hover">
+                  <td className="px-4 py-2.5 font-medium text-fg">{user.name}</td>
+                  <td className="px-4 py-2.5 text-fg-muted">{user.email}</td>
                   <td className="px-4 py-2.5">
                     <span
-                      className={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${
-                        user.isActive ? 'bg-green-50 text-green-700' : 'bg-gray-100 text-gray-500'
+                      className={`inline-flex rounded-full border px-2 py-0.5 text-xs font-medium ${
+                        user.isActive
+                          ? 'border-badge-success-line bg-badge-success text-badge-success-fg'
+                          : 'border-badge-low-line bg-badge-low text-badge-low-fg'
                       }`}
                     >
                       {user.isActive ? 'Active' : 'Inactive'}
                     </span>
                   </td>
-                  <td className="px-4 py-2.5 text-gray-600">{new Date(user.createdAt).toLocaleDateString()}</td>
+                  <td className="px-4 py-2.5 text-fg-muted">{new Date(user.createdAt).toLocaleDateString()}</td>
                   <td className="px-4 py-2.5">
                     <div className="flex items-center justify-end gap-3">
                       <button
                         type="button"
                         onClick={() => setFormModal({ mode: 'edit', user })}
-                        className="text-sm font-medium text-gray-600 hover:text-gray-900"
+                        className="text-sm font-medium text-fg-muted hover:text-fg"
                       >
                         Edit
                       </button>
@@ -107,7 +109,7 @@ export default function UsersPage() {
                         type="button"
                         disabled={togglingId === user.id}
                         onClick={() => handleToggleActive(user)}
-                        className="text-sm font-medium text-gray-600 hover:text-gray-900 disabled:opacity-50"
+                        className="text-sm font-medium text-fg-muted hover:text-fg disabled:opacity-50"
                       >
                         {user.isActive ? 'Deactivate' : 'Activate'}
                       </button>

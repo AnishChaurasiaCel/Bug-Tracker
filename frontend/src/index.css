@@ -1,3 +1,213 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/*
+ * Design tokens. Every semantic token is defined once for the light theme on
+ * `:root` and overridden for the dark theme on `.dark` (Tailwind's class
+ * strategy — the class is set on <html> before first paint, see index.html).
+ *
+ * Palette: indigo brand on slate neutrals. The application shell (sidebar) uses
+ * its own `--color-sidebar-*` tokens so it stays a deep navy in both themes,
+ * which is what gives the app its product chrome.
+ *
+ * Colour tokens are stored as space-separated RGB channels so Tailwind's
+ * opacity modifiers (e.g. `bg-overlay/50`) keep working. Chart tokens are
+ * stored as plain colours because they are handed to Recharts as SVG
+ * attributes rather than through Tailwind.
+ */
+@layer base {
+  :root {
+    color-scheme: light;
+
+    /* Brand */
+    --color-primary: 79 70 229;
+    --color-primary-hover: 67 56 202;
+    --color-primary-fg: 255 255 255;
+    --color-primary-soft: 238 242 255;
+    --color-primary-soft-fg: 67 56 202;
+
+    /* Surfaces */
+    --color-canvas: 241 245 249;
+    --color-surface: 255 255 255;
+    --color-surface-muted: 248 250 252;
+    --color-surface-hover: 241 245 249;
+
+    /* Borders / dividers */
+    --color-line: 226 232 240;
+    --color-line-strong: 203 213 225;
+
+    /* Foreground */
+    --color-fg: 15 23 42;
+    --color-fg-secondary: 51 65 85;
+    --color-fg-muted: 71 85 105;
+    --color-fg-subtle: 100 116 139;
+    --color-fg-inverted: 255 255 255;
+    --color-fg-danger: 185 28 28;
+    --color-fg-success: 4 120 87;
+
+    /* Primary action (alias of the brand colour) */
+    --color-accent: 79 70 229;
+    --color-accent-hover: 67 56 202;
+    --color-accent-fg: 255 255 255;
+
+    /* Destructive action */
+    --color-danger: 220 38 38;
+    --color-danger-hover: 185 28 28;
+    --color-danger-fg: 255 255 255;
+    --color-danger-surface: 254 242 242;
+
+    /* Application sidebar */
+    --color-sidebar: 15 23 42;
+    --color-sidebar-muted: 30 41 59;
+    --color-sidebar-line: 30 41 59;
+    --color-sidebar-fg: 203 213 225;
+    --color-sidebar-fg-strong: 255 255 255;
+    --color-sidebar-active: 79 70 229;
+    --color-sidebar-active-fg: 255 255 255;
+
+    /* Severity / priority / status badges */
+    --color-badge-critical: 254 242 242;
+    --color-badge-critical-fg: 185 28 28;
+    --color-badge-critical-line: 254 202 202;
+    --color-badge-high: 255 247 237;
+    --color-badge-high-fg: 194 65 12;
+    --color-badge-high-line: 254 215 170;
+    --color-badge-medium: 255 251 235;
+    --color-badge-medium-fg: 180 83 9;
+    --color-badge-medium-line: 253 230 138;
+    --color-badge-low: 248 250 252;
+    --color-badge-low-fg: 71 85 105;
+    --color-badge-low-line: 226 232 240;
+    --color-badge-success: 236 253 245;
+    --color-badge-success-fg: 4 120 87;
+    --color-badge-success-line: 167 243 208;
+
+    /* Toasts */
+    --color-toast-success: 236 253 245;
+    --color-toast-success-fg: 4 120 87;
+    --color-toast-success-line: 167 243 208;
+    --color-toast-error: 254 242 242;
+    --color-toast-error-fg: 185 28 28;
+    --color-toast-error-line: 254 202 202;
+
+    /* Misc */
+    --color-focus: 79 70 229;
+    --color-overlay: 15 23 42;
+
+    /* Charts (consumed by src/utils/chartTheme.ts) */
+    --chart-grid: #e2e8f0;
+    --chart-axis: #64748b;
+    --chart-axis-line: #cbd5e1;
+    --chart-cursor: #f1f5f9;
+    --chart-label: #334155;
+    --chart-tooltip-bg: #ffffff;
+    --chart-tooltip-border: #e2e8f0;
+    --chart-tooltip-text: #0f172a;
+  }
+
+  .dark {
+    color-scheme: dark;
+
+    /* Brand */
+    --color-primary: 129 140 248;
+    --color-primary-hover: 165 180 252;
+    --color-primary-fg: 15 23 42;
+    --color-primary-soft: 32 38 84;
+    --color-primary-soft-fg: 199 210 254;
+
+    /* Surfaces */
+    --color-canvas: 11 17 32;
+    --color-surface: 17 26 46;
+    --color-surface-muted: 22 32 58;
+    --color-surface-hover: 30 41 59;
+
+    /* Borders / dividers */
+    --color-line: 36 48 73;
+    --color-line-strong: 71 85 105;
+
+    /* Foreground */
+    --color-fg: 241 245 249;
+    --color-fg-secondary: 226 232 240;
+    --color-fg-muted: 203 213 225;
+    --color-fg-subtle: 148 163 184;
+    --color-fg-inverted: 15 23 42;
+    --color-fg-danger: 252 165 165;
+    --color-fg-success: 110 231 183;
+
+    /* Primary action (alias of the brand colour) */
+    --color-accent: 79 70 229;
+    --color-accent-hover: 99 102 241;
+    --color-accent-fg: 255 255 255;
+
+    /* Destructive action */
+    --color-danger: 185 28 28;
+    --color-danger-hover: 220 38 38;
+    --color-danger-surface: 76 29 29;
+    --color-danger-fg: 255 255 255;
+
+    /* Application sidebar */
+    --color-sidebar: 13 21 38;
+    --color-sidebar-muted: 30 41 59;
+    --color-sidebar-line: 36 48 73;
+    --color-sidebar-fg: 203 213 225;
+    --color-sidebar-fg-strong: 255 255 255;
+    --color-sidebar-active: 79 70 229;
+    --color-sidebar-active-fg: 255 255 255;
+
+    /* Severity / priority / status badges */
+    --color-badge-critical: 76 29 29;
+    --color-badge-critical-fg: 252 165 165;
+    --color-badge-critical-line: 127 29 29;
+    --color-badge-high: 67 29 10;
+    --color-badge-high-fg: 253 186 116;
+    --color-badge-high-line: 154 52 18;
+    --color-badge-medium: 66 32 6;
+    --color-badge-medium-fg: 252 211 77;
+    --color-badge-medium-line: 146 64 14;
+    --color-badge-low: 30 41 59;
+    --color-badge-low-fg: 203 213 225;
+    --color-badge-low-line: 51 65 85;
+    --color-badge-success: 12 51 38;
+    --color-badge-success-fg: 110 231 183;
+    --color-badge-success-line: 6 95 70;
+
+    /* Toasts */
+    --color-toast-success: 12 51 38;
+    --color-toast-success-fg: 110 231 183;
+    --color-toast-success-line: 6 95 70;
+    --color-toast-error: 76 29 29;
+    --color-toast-error-fg: 252 165 165;
+    --color-toast-error-line: 127 29 29;
+
+    /* Misc */
+    --color-focus: 129 140 248;
+    --color-overlay: 2 6 16;
+
+    /* Charts (consumed by src/utils/chartTheme.ts) */
+    --chart-grid: #243049;
+    --chart-axis: #94a3b8;
+    --chart-axis-line: #475569;
+    --chart-cursor: #1e293b;
+    --chart-label: #cbd5e1;
+    --chart-tooltip-bg: #111a2e;
+    --chart-tooltip-border: #243049;
+    --chart-tooltip-text: #f1f5f9;
+  }
+
+  body {
+    background-color: rgb(var(--color-canvas));
+    color: rgb(var(--color-fg));
+  }
+
+  /* A single visible focus indicator for every interactive element. Inputs add
+     their own ring on `:focus`; this covers buttons, links and icon buttons. */
+  :focus-visible {
+    outline: 2px solid rgb(var(--color-focus));
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: rgb(var(--color-focus) / 0.25);
+  }
+}

@@ -9,26 +9,26 @@ interface PaginationProps {
 
 export default function Pagination({ page, totalPages, total, onPageChange }: PaginationProps) {
   return (
-    <div className="flex items-center justify-between border-t border-gray-100 px-4 py-3">
-      <span className="text-sm text-gray-500">{total.toLocaleString()} total</span>
+    <div className="flex items-center justify-between border-t border-line px-4 py-3">
+      <span className="text-sm text-fg-subtle">{total.toLocaleString()} total</span>
       <div className="flex items-center gap-2">
         <button
           type="button"
           onClick={() => onPageChange(page - 1)}
           disabled={page <= 1}
-          className="flex items-center gap-1 rounded-md border border-gray-200 px-2 py-1 text-sm text-gray-600 hover:bg-gray-50 disabled:opacity-40"
+          className="flex items-center gap-1 rounded-md border border-line px-2 py-1 text-sm text-fg-muted hover:bg-surface-hover disabled:opacity-40"
         >
           <ChevronLeft size={16} />
           Prev
         </button>
-        <span className="text-sm text-gray-600">
+        <span className="text-sm text-fg-muted">
           Page {page} of {totalPages}
         </span>
         <button
           type="button"
           onClick={() => onPageChange(page + 1)}
           disabled={page >= totalPages}
-          className="flex items-center gap-1 rounded-md border border-gray-200 px-2 py-1 text-sm text-gray-600 hover:bg-gray-50 disabled:opacity-40"
+          className="flex items-center gap-1 rounded-md border border-line px-2 py-1 text-sm text-fg-muted hover:bg-surface-hover disabled:opacity-40"
         >
           Next
           <ChevronRight size={16} />

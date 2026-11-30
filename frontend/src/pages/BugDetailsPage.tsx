@@ -135,12 +135,12 @@ export default function BugDetailsPage() {
   }
 
   if (status === 'loading' || status === 'idle') {
-    return <p className="text-sm text-gray-500">Loading bug…</p>;
+    return <p className="text-sm text-fg-subtle">Loading bug…</p>;
   }
 
   if (status === 'error' || !bug) {
     return (
-      <p role="alert" className="text-sm text-red-600">
+      <p role="alert" className="text-sm text-fg-danger">
         {error}
       </p>
     );
@@ -149,13 +149,13 @@ export default function BugDetailsPage() {
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <Link to="/bugs" className="mb-3 inline-flex items-center gap-1 text-sm text-gray-500 hover:text-gray-700">
+        <Link to="/bugs" className="mb-3 inline-flex items-center gap-1 text-sm text-fg-subtle hover:text-primary">
           <ArrowLeft size={14} />
           Back to bugs
         </Link>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h1 className="text-xl font-semibold text-gray-900">{bug.title}</h1>
+            <h1 className="text-xl font-semibold text-fg">{bug.title}</h1>
             <div className="mt-2 flex flex-wrap items-center gap-3">
               <StatusBadge status={bug.status} />
               <SeverityBadge severity={bug.severity} />
@@ -166,7 +166,7 @@ export default function BugDetailsPage() {
             <button
               type="button"
               onClick={() => setShowEditModal(true)}
-              className="flex items-center gap-1.5 rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50"
+              className="flex items-center gap-1.5 rounded-md border border-line-strong px-3 py-1.5 text-sm font-medium text-fg-muted hover:bg-surface-hover"
             >
               <Pencil size={14} />
               Edit
@@ -174,7 +174,7 @@ export default function BugDetailsPage() {
             <button
               type="button"
               onClick={() => setShowDeleteConfirm(true)}
-              className="flex items-center gap-1.5 rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-red-600 hover:bg-red-50"
+              className="flex items-center gap-1.5 rounded-md border border-line-strong px-3 py-1.5 text-sm font-medium text-fg-danger hover:bg-danger-surface"
             >
               <Trash2 size={14} />
               Delete
@@ -186,40 +186,40 @@ export default function BugDetailsPage() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="flex flex-col gap-6 lg:col-span-2">
           <Section title="Description">
-            <p className="whitespace-pre-wrap text-sm text-gray-700">{bug.description}</p>
+            <p className="whitespace-pre-wrap text-sm text-fg-muted">{bug.description}</p>
           </Section>
 
           {bug.resolutionDetails && (
             <Section title="Resolution details">
-              <p className="whitespace-pre-wrap text-sm text-gray-700">{bug.resolutionDetails}</p>
+              <p className="whitespace-pre-wrap text-sm text-fg-muted">{bug.resolutionDetails}</p>
             </Section>
           )}
 
           <Section title="Comments">
             <div className="flex flex-col gap-4">
               {comments.length === 0 ? (
-                <p className="text-sm text-gray-500">No comments yet.</p>
+                <p className="text-sm text-fg-subtle">No comments yet.</p>
               ) : (
                 <ul className="flex flex-col gap-3">
                   {comments.map((comment) => (
-                    <li key={comment.id} className="rounded-md border border-gray-100 bg-gray-50 p-3">
+                    <li key={comment.id} className="rounded-md border border-line bg-surface-muted p-3">
                       <div className="mb-1 flex items-center justify-between">
-                        <span className="text-sm font-medium text-gray-900">{comment.author.name}</span>
+                        <span className="text-sm font-medium text-fg">{comment.author.name}</span>
                         <div className="flex items-center gap-2">
-                          <span className="text-xs text-gray-400">{new Date(comment.createdAt).toLocaleString()}</span>
+                          <span className="text-xs text-fg-subtle">{new Date(comment.createdAt).toLocaleString()}</span>
                           {comment.authorId === user?.id && editingCommentId !== comment.id && (
                             <>
                               <button
                                 type="button"
                                 onClick={() => startEditComment(comment)}
-                                className="text-xs font-medium text-gray-500 hover:text-gray-800"
+                                className="text-xs font-medium text-fg-subtle hover:text-fg"
                               >
                                 Edit
                               </button>
                               <button
                                 type="button"
                                 onClick={() => setDeleteCommentTarget(comment)}
-                                className="text-xs font-medium text-gray-500 hover:text-red-600"
+                                className="text-xs font-medium text-fg-subtle hover:text-fg-danger"
                               >
                                 Delete
                               </button>
@@ -233,23 +233,23 @@ export default function BugDetailsPage() {
                             value={editingContent}
                             onChange={(e) => setEditingContent(e.target.value)}
                             rows={2}
-                            className="w-full rounded-md border border-gray-300 px-2 py-1.5 text-sm focus:border-gray-500 focus:outline-none"
+                            className="w-full rounded-md border border-line-strong bg-surface px-2 py-1.5 text-sm text-fg placeholder:text-fg-subtle focus:border-focus focus:outline-none focus:ring-1 focus:ring-focus"
                           />
                           <div className="flex justify-end gap-2">
-                            <button type="button" onClick={() => setEditingCommentId(null)} className="text-xs font-medium text-gray-500">
+                            <button type="button" onClick={() => setEditingCommentId(null)} className="text-xs font-medium text-fg-subtle">
                               Cancel
                             </button>
                             <button
                               type="button"
                               onClick={() => handleSaveComment(comment.id)}
-                              className="text-xs font-medium text-gray-900 underline"
+                              className="text-xs font-medium text-primary underline hover:text-primary-hover"
                             >
                               Save
                             </button>
                           </div>
                         </div>
                       ) : (
-                        <p className="whitespace-pre-wrap text-sm text-gray-700">{comment.content}</p>
+                        <p className="whitespace-pre-wrap text-sm text-fg-muted">{comment.content}</p>
                       )}
                     </li>
                   ))}
@@ -262,13 +262,13 @@ export default function BugDetailsPage() {
                   onChange={(e) => setNewComment(e.target.value)}
                   placeholder="Add a comment…"
                   rows={2}
-                  className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-gray-500 focus:outline-none"
+                  className="w-full rounded-md border border-line-strong bg-surface px-3 py-2 text-sm text-fg placeholder:text-fg-subtle focus:border-focus focus:outline-none focus:ring-1 focus:ring-focus"
                 />
                 <div className="flex justify-end">
                   <button
                     type="submit"
                     disabled={isSubmittingComment || !newComment.trim()}
-                    className="rounded-md bg-gray-900 px-3 py-1.5 text-sm font-medium text-white hover:bg-gray-800 disabled:opacity-50"
+                    className="rounded-md bg-accent px-3 py-1.5 text-sm font-medium text-accent-fg hover:bg-accent-hover disabled:opacity-50"
                   >
                     {isSubmittingComment ? 'Posting…' : 'Post comment'}
                   </button>
@@ -292,18 +292,18 @@ export default function BugDetailsPage() {
 
           <Section title="Activity timeline">
             {activities.length === 0 ? (
-              <p className="text-sm text-gray-500">No activity yet.</p>
+              <p className="text-sm text-fg-subtle">No activity yet.</p>
             ) : (
               <ul className="flex flex-col gap-3">
                 {activities.map((activity) => (
-                  <li key={activity.id} className="border-l-2 border-gray-200 pl-3 text-sm">
-                    <p className="text-gray-700">
-                      <span className="font-medium text-gray-900">{activity.user.name}</span> changed{' '}
+                  <li key={activity.id} className="border-l-2 border-line pl-3 text-sm">
+                    <p className="text-fg-muted">
+                      <span className="font-medium text-fg">{activity.user.name}</span> changed{' '}
                       <span className="font-medium">{formatActivityFieldLabel(activity.field)}</span> from{' '}
-                      <span className="text-gray-500">{formatActivityValue(activity.field, activity.oldValue)}</span> to{' '}
-                      <span className="text-gray-900">{formatActivityValue(activity.field, activity.newValue)}</span>
+                      <span className="text-fg-subtle">{formatActivityValue(activity.field, activity.oldValue)}</span> to{' '}
+                      <span className="text-fg">{formatActivityValue(activity.field, activity.newValue)}</span>
                     </p>
-                    <span className="text-xs text-gray-400">{new Date(activity.createdAt).toLocaleString()}</span>
+                    <span className="text-xs text-fg-subtle">{new Date(activity.createdAt).toLocaleString()}</span>
                   </li>
                 ))}
               </ul>
@@ -353,8 +353,8 @@ export default function BugDetailsPage() {
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-lg border border-gray-200 bg-white p-4">
-      <h2 className="mb-3 text-sm font-semibold text-gray-900">{title}</h2>
+    <div className="rounded-lg border border-line bg-surface p-4 shadow-sm">
+      <h2 className="mb-3 text-sm font-semibold text-fg">{title}</h2>
       {children}
     </div>
   );
@@ -363,8 +363,8 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 function Row({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex justify-between gap-3">
-      <dt className="text-gray-500">{label}</dt>
-      <dd className="text-right font-medium text-gray-900">{value}</dd>
+      <dt className="text-fg-subtle">{label}</dt>
+      <dd className="text-right font-medium text-fg">{value}</dd>
     </div>
   );
 }

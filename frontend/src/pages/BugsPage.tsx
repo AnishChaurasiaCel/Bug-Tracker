@@ -160,11 +160,11 @@ export default function BugsPage() {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-center justify-between">
-        <h1 className="text-lg font-semibold text-gray-900">Bugs</h1>
+        <h1 className="text-lg font-semibold text-fg">Bugs</h1>
         <button
           type="button"
           onClick={() => setFormModal({ mode: 'create' })}
-          className="flex items-center gap-1.5 rounded-md bg-gray-900 px-3 py-2 text-sm font-medium text-white hover:bg-gray-800"
+          className="flex items-center gap-1.5 rounded-md bg-accent px-3 py-2 text-sm font-medium text-accent-fg hover:bg-accent-hover"
         >
           <Plus size={16} />
           New bug
@@ -172,26 +172,26 @@ export default function BugsPage() {
       </div>
 
       {filters.projectId && (
-        <div className="flex items-center justify-between rounded-md border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-600">
+        <div className="flex items-center justify-between rounded-md border border-line bg-surface-muted px-3 py-2 text-sm text-fg-muted">
           <span>
-            Filtered by project: <span className="font-medium text-gray-900">{filteredProject?.name ?? filters.projectId}</span>
+            Filtered by project: <span className="font-medium text-fg">{filteredProject?.name ?? filters.projectId}</span>
           </span>
-          <button type="button" onClick={handleClearProjectFilter} className="font-medium text-gray-500 underline hover:text-gray-700">
+          <button type="button" onClick={handleClearProjectFilter} className="font-medium text-fg-subtle underline hover:text-fg-muted">
             Clear
           </button>
         </div>
       )}
 
-      <div className="flex flex-wrap items-center gap-2 rounded-lg border border-gray-200 bg-white p-3">
+      <div className="flex flex-wrap items-center gap-2 rounded-lg border border-line bg-surface p-3">
         <form onSubmit={handleSearchSubmit} className="flex items-center gap-2">
           <input
             type="text"
             placeholder="Search by title or ID…"
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
-            className="w-56 rounded-md border border-gray-300 px-3 py-1.5 text-sm focus:border-gray-500 focus:outline-none"
+            className="w-56 rounded-md border border-line-strong bg-surface px-3 py-1.5 text-sm text-fg placeholder:text-fg-subtle focus:border-focus focus:outline-none focus:ring-1 focus:ring-focus"
           />
-          <button type="submit" className="rounded-md border border-gray-300 px-3 py-1.5 text-sm text-gray-700 hover:bg-gray-50">
+          <button type="submit" className="rounded-md border border-line-strong px-3 py-1.5 text-sm text-fg-muted hover:bg-surface-hover">
             Search
           </button>
         </form>
@@ -199,7 +199,7 @@ export default function BugsPage() {
         <select
           value={filters.status}
           onChange={(e) => updateFilter('status', e.target.value as BugStatus | '')}
-          className="rounded-md border border-gray-300 px-2 py-1.5 text-sm text-gray-700 focus:border-gray-500 focus:outline-none"
+          className="rounded-md border border-line-strong bg-surface px-2 py-1.5 text-sm text-fg-muted focus:border-focus focus:outline-none focus:ring-1 focus:ring-focus"
         >
           <option value="">All statuses</option>
           {Object.entries(STATUS_LABELS).map(([value, label]) => (
@@ -212,7 +212,7 @@ export default function BugsPage() {
         <select
           value={filters.severity}
           onChange={(e) => updateFilter('severity', e.target.value as BugSeverity | '')}
-          className="rounded-md border border-gray-300 px-2 py-1.5 text-sm text-gray-700 focus:border-gray-500 focus:outline-none"
+          className="rounded-md border border-line-strong bg-surface px-2 py-1.5 text-sm text-fg-muted focus:border-focus focus:outline-none focus:ring-1 focus:ring-focus"
         >
           <option value="">All severities</option>
           {Object.entries(SEVERITY_LABELS).map(([value, label]) => (
@@ -225,7 +225,7 @@ export default function BugsPage() {
         <select
           value={filters.priority}
           onChange={(e) => updateFilter('priority', e.target.value as BugPriority | '')}
-          className="rounded-md border border-gray-300 px-2 py-1.5 text-sm text-gray-700 focus:border-gray-500 focus:outline-none"
+          className="rounded-md border border-line-strong bg-surface px-2 py-1.5 text-sm text-fg-muted focus:border-focus focus:outline-none focus:ring-1 focus:ring-focus"
         >
           <option value="">All priorities</option>
           {Object.entries(PRIORITY_LABELS).map(([value, label]) => (
@@ -238,7 +238,7 @@ export default function BugsPage() {
         <select
           value={filters.assigneeId}
           onChange={(e) => updateFilter('assigneeId', e.target.value)}
-          className="rounded-md border border-gray-300 px-2 py-1.5 text-sm text-gray-700 focus:border-gray-500 focus:outline-none"
+          className="rounded-md border border-line-strong bg-surface px-2 py-1.5 text-sm text-fg-muted focus:border-focus focus:outline-none focus:ring-1 focus:ring-focus"
         >
           <option value="">All assignees</option>
           {users.map((user) => (
@@ -249,16 +249,16 @@ export default function BugsPage() {
         </select>
 
         {hasActiveFilters && (
-          <button type="button" onClick={handleClearFilters} className="text-sm font-medium text-gray-500 underline hover:text-gray-700">
+          <button type="button" onClick={handleClearFilters} className="text-sm font-medium text-fg-subtle underline hover:text-fg-muted">
             Clear filters
           </button>
         )}
       </div>
 
       {status === 'loading' || status === 'idle' ? (
-        <p className="text-sm text-gray-500">Loading bugs…</p>
+        <p className="text-sm text-fg-subtle">Loading bugs…</p>
       ) : status === 'error' ? (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-fg-danger">
           {error}
         </p>
       ) : result && result.bugs.length === 0 ? (
@@ -268,7 +268,7 @@ export default function BugsPage() {
           description={hasActiveFilters ? 'Try adjusting or clearing your filters.' : 'Create your first bug to get started.'}
           action={
             hasActiveFilters ? (
-              <button type="button" onClick={handleClearFilters} className="text-sm font-medium text-gray-900 underline">
+              <button type="button" onClick={handleClearFilters} className="text-sm font-medium text-primary underline hover:text-primary-hover">
                 Clear filters
               </button>
             ) : undefined
@@ -276,15 +276,15 @@ export default function BugsPage() {
         />
       ) : (
         result && (
-          <div className="overflow-hidden rounded-lg border border-gray-200 bg-white">
+          <div className="overflow-hidden rounded-lg border border-line bg-surface shadow-sm">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
-                <thead className="border-b border-gray-200 bg-gray-50 text-xs uppercase tracking-wide text-gray-500">
+                <thead className="border-b border-line bg-surface-muted text-xs uppercase tracking-wide text-fg-subtle">
                   <tr>
                     <th className="px-4 py-2.5 font-medium">ID</th>
                     {SORTABLE_COLUMNS.map((col) => (
                       <th key={col.key} className="px-4 py-2.5 font-medium">
-                        <button type="button" onClick={() => toggleSort(col.key)} className="flex items-center gap-1 hover:text-gray-700">
+                        <button type="button" onClick={() => toggleSort(col.key)} className="flex items-center gap-1 hover:text-fg-muted">
                           {col.label}
                           {filters.sortBy === col.key ? (
                             filters.sortOrder === 'asc' ? (
@@ -304,12 +304,12 @@ export default function BugsPage() {
                     <th className="px-4 py-2.5 font-medium" />
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-100">
+                <tbody className="divide-y divide-line">
                   {result.bugs.map((bug) => (
-                    <tr key={bug.id} className="hover:bg-gray-50">
-                      <td className="px-4 py-2.5 font-mono text-xs text-gray-400">{bug.id.slice(0, 8)}</td>
+                    <tr key={bug.id} className="hover:bg-surface-hover">
+                      <td className="px-4 py-2.5 font-mono text-xs text-fg-subtle">{bug.id.slice(0, 8)}</td>
                       <td className="px-4 py-2.5">
-                        <Link to={`/bugs/${bug.id}`} className="font-medium text-gray-900 hover:underline">
+                        <Link to={`/bugs/${bug.id}`} className="font-medium text-fg hover:text-primary hover:underline">
                           {bug.title}
                         </Link>
                       </td>
@@ -322,19 +322,19 @@ export default function BugsPage() {
                       <td className="px-4 py-2.5">
                         <StatusBadge status={bug.status} />
                       </td>
-                      <td className="px-4 py-2.5 text-gray-600">{new Date(bug.createdAt).toLocaleDateString()}</td>
-                      <td className="px-4 py-2.5 text-gray-600">{bug.project.name}</td>
-                      <td className="px-4 py-2.5 text-gray-600">{bug.assignee?.name ?? 'Unassigned'}</td>
-                      <td className="px-4 py-2.5 text-gray-600">{bug.reporter.name}</td>
+                      <td className="px-4 py-2.5 text-fg-muted">{new Date(bug.createdAt).toLocaleDateString()}</td>
+                      <td className="px-4 py-2.5 text-fg-muted">{bug.project.name}</td>
+                      <td className="px-4 py-2.5 text-fg-muted">{bug.assignee?.name ?? 'Unassigned'}</td>
+                      <td className="px-4 py-2.5 text-fg-muted">{bug.reporter.name}</td>
                       <td className="px-4 py-2.5">
                         <div className="flex items-center justify-end gap-3">
-                          <button type="button" onClick={() => handleEditClick(bug)} className="text-sm font-medium text-gray-600 hover:text-gray-900">
+                          <button type="button" onClick={() => handleEditClick(bug)} className="text-sm font-medium text-fg-muted hover:text-fg">
                             Edit
                           </button>
                           <button
                             type="button"
                             onClick={() => setDeleteTarget(bug)}
-                            className="text-gray-400 hover:text-red-600"
+                            className="text-fg-subtle hover:text-fg-danger"
                             aria-label={`Delete ${bug.title}`}
                           >
                             <Trash2 size={16} />

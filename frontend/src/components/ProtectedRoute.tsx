@@ -5,7 +5,7 @@ export default function ProtectedRoute() {
   const { user, isLoading } = useAuth();
 
   if (isLoading) {
-    return <div className="flex min-h-screen items-center justify-center text-sm text-gray-500">Loading…</div>;
+    return <div className="flex min-h-screen items-center justify-center bg-canvas text-sm text-fg-subtle">Loading…</div>;
   }
 
   if (!user) {

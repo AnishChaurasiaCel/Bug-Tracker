@@ -1,14 +1,14 @@
 import { BugPriority } from '../types';
 
 const PRIORITY_CLASSES: Record<BugPriority, string> = {
-  P1: 'bg-red-50 text-red-700',
-  P2: 'bg-orange-50 text-orange-700',
-  P3: 'bg-yellow-50 text-yellow-700',
-  P4: 'bg-gray-100 text-gray-600',
+  P1: 'border-badge-critical-line bg-badge-critical text-badge-critical-fg',
+  P2: 'border-badge-high-line bg-badge-high text-badge-high-fg',
+  P3: 'border-badge-medium-line bg-badge-medium text-badge-medium-fg',
+  P4: 'border-badge-low-line bg-badge-low text-badge-low-fg',
 };
 
 export default function PriorityBadge({ priority }: { priority: BugPriority }) {
   return (
-    <span className={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${PRIORITY_CLASSES[priority]}`}>{priority}</span>
+    <span className={`inline-flex rounded-full border px-2 py-0.5 text-xs font-medium ${PRIORITY_CLASSES[priority]}`}>{priority}</span>
   );
 }

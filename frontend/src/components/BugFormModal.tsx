@@ -68,9 +68,9 @@ export default function BugFormModal({ mode, bug, projects, users, onClose, onSu
   }
 
   return (
-    <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/30 px-4 py-8" role="dialog" aria-modal="true">
-      <div className="max-h-full w-full max-w-lg overflow-y-auto rounded-lg bg-white p-5 shadow-lg">
-        <h2 className="mb-4 text-base font-semibold text-gray-900">{mode === 'create' ? 'New bug' : 'Edit bug'}</h2>
+    <div className="fixed inset-0 z-40 flex items-center justify-center bg-overlay/50 px-4 py-8" role="dialog" aria-modal="true">
+      <div className="max-h-full w-full max-w-lg overflow-y-auto rounded-lg border border-line bg-surface p-5 shadow-xl">
+        <h2 className="mb-4 text-base font-semibold text-fg">{mode === 'create' ? 'New bug' : 'Edit bug'}</h2>
         <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
           <Field label="Title">
             <input
@@ -78,7 +78,7 @@ export default function BugFormModal({ mode, bug, projects, users, onClose, onSu
               required
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-gray-500 focus:outline-none"
+              className="w-full rounded-md border border-line-strong bg-surface px-3 py-2 text-sm text-fg placeholder:text-fg-subtle focus:border-focus focus:outline-none focus:ring-1 focus:ring-focus"
             />
           </Field>
 
@@ -88,7 +88,7 @@ export default function BugFormModal({ mode, bug, projects, users, onClose, onSu
               rows={3}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-gray-500 focus:outline-none"
+              className="w-full rounded-md border border-line-strong bg-surface px-3 py-2 text-sm text-fg placeholder:text-fg-subtle focus:border-focus focus:outline-none focus:ring-1 focus:ring-focus"
             />
           </Field>
 
@@ -97,7 +97,7 @@ export default function BugFormModal({ mode, bug, projects, users, onClose, onSu
               required
               value={projectId}
               onChange={(e) => setProjectId(e.target.value)}
-              className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-gray-500 focus:outline-none"
+              className="w-full rounded-md border border-line-strong bg-surface px-3 py-2 text-sm text-fg placeholder:text-fg-subtle focus:border-focus focus:outline-none focus:ring-1 focus:ring-focus"
             >
               {projects.length === 0 && <option value="">No projects available</option>}
               {projects.map((project) => (
@@ -113,7 +113,7 @@ export default function BugFormModal({ mode, bug, projects, users, onClose, onSu
               <select
                 value={environment}
                 onChange={(e) => setEnvironment(e.target.value as BugEnvironment)}
-                className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-gray-500 focus:outline-none"
+                className="w-full rounded-md border border-line-strong bg-surface px-3 py-2 text-sm text-fg placeholder:text-fg-subtle focus:border-focus focus:outline-none focus:ring-1 focus:ring-focus"
               >
                 {Object.entries(ENVIRONMENT_LABELS).map(([value, label]) => (
                   <option key={value} value={value}>
@@ -127,7 +127,7 @@ export default function BugFormModal({ mode, bug, projects, users, onClose, onSu
               <select
                 value={severity}
                 onChange={(e) => setSeverity(e.target.value as BugSeverity)}
-                className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-gray-500 focus:outline-none"
+                className="w-full rounded-md border border-line-strong bg-surface px-3 py-2 text-sm text-fg placeholder:text-fg-subtle focus:border-focus focus:outline-none focus:ring-1 focus:ring-focus"
               >
                 {Object.entries(SEVERITY_LABELS).map(([value, label]) => (
                   <option key={value} value={value}>
@@ -141,7 +141,7 @@ export default function BugFormModal({ mode, bug, projects, users, onClose, onSu
               <select
                 value={priority}
                 onChange={(e) => setPriority(e.target.value as BugPriority)}
-                className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-gray-500 focus:outline-none"
+                className="w-full rounded-md border border-line-strong bg-surface px-3 py-2 text-sm text-fg placeholder:text-fg-subtle focus:border-focus focus:outline-none focus:ring-1 focus:ring-focus"
               >
                 {Object.entries(PRIORITY_LABELS).map(([value, label]) => (
                   <option key={value} value={value}>
@@ -157,7 +157,7 @@ export default function BugFormModal({ mode, bug, projects, users, onClose, onSu
               <select
                 value={bugStatus}
                 onChange={(e) => setBugStatus(e.target.value as BugStatus)}
-                className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-gray-500 focus:outline-none"
+                className="w-full rounded-md border border-line-strong bg-surface px-3 py-2 text-sm text-fg placeholder:text-fg-subtle focus:border-focus focus:outline-none focus:ring-1 focus:ring-focus"
               >
                 {Object.entries(STATUS_LABELS).map(([value, label]) => (
                   <option key={value} value={value}>
@@ -172,7 +172,7 @@ export default function BugFormModal({ mode, bug, projects, users, onClose, onSu
             <select
               value={assigneeId}
               onChange={(e) => setAssigneeId(e.target.value)}
-              className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-gray-500 focus:outline-none"
+              className="w-full rounded-md border border-line-strong bg-surface px-3 py-2 text-sm text-fg placeholder:text-fg-subtle focus:border-focus focus:outline-none focus:ring-1 focus:ring-focus"
             >
               <option value="">Unassigned</option>
               {users.map((user) => (
@@ -189,13 +189,13 @@ export default function BugFormModal({ mode, bug, projects, users, onClose, onSu
                 rows={2}
                 value={resolutionDetails ?? ''}
                 onChange={(e) => setResolutionDetails(e.target.value)}
-                className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-gray-500 focus:outline-none"
+                className="w-full rounded-md border border-line-strong bg-surface px-3 py-2 text-sm text-fg placeholder:text-fg-subtle focus:border-focus focus:outline-none focus:ring-1 focus:ring-focus"
               />
             </Field>
           )}
 
           {status === 'error' && (
-            <p role="alert" className="text-sm text-red-600">
+            <p role="alert" className="text-sm text-fg-danger">
               {error}
             </p>
           )}
@@ -205,14 +205,14 @@ export default function BugFormModal({ mode, bug, projects, users, onClose, onSu
               type="button"
               onClick={onClose}
               disabled={status === 'loading'}
-              className="rounded-md px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100 disabled:opacity-50"
+              className="rounded-md px-3 py-1.5 text-sm font-medium text-fg-muted hover:bg-surface-hover disabled:opacity-50"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={status === 'loading' || !projectId}
-              className="rounded-md bg-gray-900 px-3 py-1.5 text-sm font-medium text-white hover:bg-gray-800 disabled:opacity-50"
+              className="rounded-md bg-accent px-3 py-1.5 text-sm font-medium text-accent-fg hover:bg-accent-hover disabled:opacity-50"
             >
               {status === 'loading' ? 'Saving…' : mode === 'create' ? 'Create bug' : 'Save changes'}
             </button>
@@ -226,7 +226,7 @@ export default function BugFormModal({ mode, bug, projects, users, onClose, onSu
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="block text-sm">
-      <span className="mb-1 block font-medium text-gray-700">{label}</span>
+      <span className="mb-1 block font-medium text-fg-muted">{label}</span>
       {children}
     </label>
   );

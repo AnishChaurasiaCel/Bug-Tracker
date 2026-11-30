@@ -26,16 +26,16 @@ export default function ConfirmDialog({
   }
 
   return (
-    <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/30 px-4" role="dialog" aria-modal="true">
-      <div className="w-full max-w-sm rounded-lg bg-white p-5 shadow-lg">
-        <h2 className="text-base font-semibold text-gray-900">{title}</h2>
-        {description && <p className="mt-2 text-sm text-gray-600">{description}</p>}
+    <div className="fixed inset-0 z-40 flex items-center justify-center bg-overlay/50 px-4" role="dialog" aria-modal="true">
+      <div className="w-full max-w-sm rounded-lg border border-line bg-surface p-5 shadow-xl">
+        <h2 className="text-base font-semibold text-fg">{title}</h2>
+        {description && <p className="mt-2 text-sm text-fg-muted">{description}</p>}
         <div className="mt-5 flex justify-end gap-2">
           <button
             type="button"
             onClick={onCancel}
             disabled={isLoading}
-            className="rounded-md px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100 disabled:opacity-50"
+            className="rounded-md px-3 py-1.5 text-sm font-medium text-fg-muted hover:bg-surface-hover disabled:opacity-50"
           >
             {cancelLabel}
           </button>
@@ -43,8 +43,8 @@ export default function ConfirmDialog({
             type="button"
             onClick={onConfirm}
             disabled={isLoading}
-            className={`rounded-md px-3 py-1.5 text-sm font-medium text-white disabled:opacity-50 ${
-              destructive ? 'bg-red-600 hover:bg-red-700' : 'bg-gray-900 hover:bg-gray-800'
+            className={`rounded-md px-3 py-1.5 text-sm font-medium disabled:opacity-50 ${
+              destructive ? 'bg-danger text-danger-fg hover:bg-danger-hover' : 'bg-accent text-accent-fg hover:bg-accent-hover'
             }`}
           >
             {isLoading ? 'Please wait…' : confirmLabel}

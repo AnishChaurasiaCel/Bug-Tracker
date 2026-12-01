@@ -93,6 +93,43 @@ export default {
             line: token('--color-toast-error-line'),
           },
         },
+        tone: {
+          indigo: {
+            soft: token('--color-tone-indigo-soft'),
+            fg: token('--color-tone-indigo-fg'),
+            line: token('--color-tone-indigo-line'),
+          },
+          blue: {
+            soft: token('--color-tone-blue-soft'),
+            fg: token('--color-tone-blue-fg'),
+            line: token('--color-tone-blue-line'),
+          },
+          amber: {
+            soft: token('--color-tone-amber-soft'),
+            fg: token('--color-tone-amber-fg'),
+            line: token('--color-tone-amber-line'),
+          },
+          emerald: {
+            soft: token('--color-tone-emerald-soft'),
+            fg: token('--color-tone-emerald-fg'),
+            line: token('--color-tone-emerald-line'),
+          },
+          rose: {
+            soft: token('--color-tone-rose-soft'),
+            fg: token('--color-tone-rose-fg'),
+            line: token('--color-tone-rose-line'),
+          },
+          violet: {
+            soft: token('--color-tone-violet-soft'),
+            fg: token('--color-tone-violet-fg'),
+            line: token('--color-tone-violet-line'),
+          },
+          slate: {
+            soft: token('--color-tone-slate-soft'),
+            fg: token('--color-tone-slate-fg'),
+            line: token('--color-tone-slate-line'),
+          },
+        },
         focus: token('--color-focus'),
         overlay: token('--color-overlay'),
       },

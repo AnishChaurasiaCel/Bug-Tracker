@@ -83,6 +83,29 @@
     --color-badge-success-fg: 4 120 87;
     --color-badge-success-line: 167 243 208;
 
+    /* Semantic tones: soft icon badges, status pills and quiet accents */
+    --color-tone-indigo-soft: 238 242 255;
+    --color-tone-indigo-fg: 67 56 202;
+    --color-tone-indigo-line: 199 210 254;
+    --color-tone-blue-soft: 239 246 255;
+    --color-tone-blue-fg: 29 78 216;
+    --color-tone-blue-line: 191 219 254;
+    --color-tone-amber-soft: 255 251 235;
+    --color-tone-amber-fg: 180 83 9;
+    --color-tone-amber-line: 253 230 138;
+    --color-tone-emerald-soft: 236 253 245;
+    --color-tone-emerald-fg: 4 120 87;
+    --color-tone-emerald-line: 167 243 208;
+    --color-tone-rose-soft: 255 241 242;
+    --color-tone-rose-fg: 190 18 60;
+    --color-tone-rose-line: 254 205 211;
+    --color-tone-violet-soft: 245 243 255;
+    --color-tone-violet-fg: 109 40 217;
+    --color-tone-violet-line: 221 214 254;
+    --color-tone-slate-soft: 248 250 252;
+    --color-tone-slate-fg: 51 65 85;
+    --color-tone-slate-line: 226 232 240;
+
     /* Toasts */
     --color-toast-success: 236 253 245;
     --color-toast-success-fg: 4 120 87;
@@ -171,6 +194,29 @@
     --color-badge-success: 12 51 38;
     --color-badge-success-fg: 110 231 183;
     --color-badge-success-line: 6 95 70;
+
+    /* Semantic tones: soft icon badges, status pills and quiet accents */
+    --color-tone-indigo-soft: 32 38 84;
+    --color-tone-indigo-fg: 199 210 254;
+    --color-tone-indigo-line: 55 48 163;
+    --color-tone-blue-soft: 23 37 84;
+    --color-tone-blue-fg: 147 197 253;
+    --color-tone-blue-line: 30 64 175;
+    --color-tone-amber-soft: 69 39 8;
+    --color-tone-amber-fg: 252 211 77;
+    --color-tone-amber-line: 146 64 14;
+    --color-tone-emerald-soft: 6 44 34;
+    --color-tone-emerald-fg: 110 231 183;
+    --color-tone-emerald-line: 6 95 70;
+    --color-tone-rose-soft: 76 5 25;
+    --color-tone-rose-fg: 253 164 175;
+    --color-tone-rose-line: 159 18 57;
+    --color-tone-violet-soft: 46 16 101;
+    --color-tone-violet-fg: 196 181 253;
+    --color-tone-violet-line: 91 33 182;
+    --color-tone-slate-soft: 30 41 59;
+    --color-tone-slate-fg: 203 213 225;
+    --color-tone-slate-line: 51 65 85;
 
     /* Toasts */
     --color-toast-success: 12 51 38;

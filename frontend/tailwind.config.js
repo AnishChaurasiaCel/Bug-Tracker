@@ -7,11 +7,6 @@ export default {
   darkMode: 'class',
   theme: {
     extend: {
-      // Preflight's fallback for a bare `border` / `divide-*` is gray-200, which
-      // shows up as a near-white outline in the dark theme. Use the theme token.
-      borderColor: {
-        DEFAULT: token('--color-line'),
-      },
       colors: {
         primary: {
           DEFAULT: token('--color-primary'),
@@ -86,33 +81,6 @@ export default {
             line: token('--color-badge-success-line'),
           },
         },
-        tone: {
-          info: {
-            DEFAULT: token('--color-tone-info'),
-            fg: token('--color-tone-info-fg'),
-            line: token('--color-tone-info-line'),
-          },
-          warning: {
-            DEFAULT: token('--color-tone-warning'),
-            fg: token('--color-tone-warning-fg'),
-            line: token('--color-tone-warning-line'),
-          },
-          success: {
-            DEFAULT: token('--color-tone-success'),
-            fg: token('--color-tone-success-fg'),
-            line: token('--color-tone-success-line'),
-          },
-          danger: {
-            DEFAULT: token('--color-tone-danger'),
-            fg: token('--color-tone-danger-fg'),
-            line: token('--color-tone-danger-line'),
-          },
-          violet: {
-            DEFAULT: token('--color-tone-violet'),
-            fg: token('--color-tone-violet-fg'),
-            line: token('--color-tone-violet-line'),
-          },
-        },
         toast: {
           success: {
             DEFAULT: token('--color-toast-success'),
@@ -123,6 +91,43 @@ export default {
             DEFAULT: token('--color-toast-error'),
             fg: token('--color-toast-error-fg'),
             line: token('--color-toast-error-line'),
+          },
+        },
+        tone: {
+          indigo: {
+            soft: token('--color-tone-indigo-soft'),
+            fg: token('--color-tone-indigo-fg'),
+            line: token('--color-tone-indigo-line'),
+          },
+          blue: {
+            soft: token('--color-tone-blue-soft'),
+            fg: token('--color-tone-blue-fg'),
+            line: token('--color-tone-blue-line'),
+          },
+          amber: {
+            soft: token('--color-tone-amber-soft'),
+            fg: token('--color-tone-amber-fg'),
+            line: token('--color-tone-amber-line'),
+          },
+          emerald: {
+            soft: token('--color-tone-emerald-soft'),
+            fg: token('--color-tone-emerald-fg'),
+            line: token('--color-tone-emerald-line'),
+          },
+          rose: {
+            soft: token('--color-tone-rose-soft'),
+            fg: token('--color-tone-rose-fg'),
+            line: token('--color-tone-rose-line'),
+          },
+          violet: {
+            soft: token('--color-tone-violet-soft'),
+            fg: token('--color-tone-violet-fg'),
+            line: token('--color-tone-violet-line'),
+          },
+          slate: {
+            soft: token('--color-tone-slate-soft'),
+            fg: token('--color-tone-slate-fg'),
+            line: token('--color-tone-slate-line'),
           },
         },
         focus: token('--color-focus'),

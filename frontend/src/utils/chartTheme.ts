@@ -31,9 +31,9 @@ export const CHART_TOKEN_VARIABLES: Record<keyof ChartTheme, string> = {
  */
 export const CHART_THEMES: Record<ResolvedTheme, ChartTheme> = {
   light: {
-    grid: '#e2e8f0',
+    grid: '#edf1f6',
     axis: '#64748b',
-    axisLine: '#cbd5e1',
+    axisLine: '#e2e8f0',
     cursor: '#f1f5f9',
     label: '#334155',
     tooltipBg: '#ffffff',
@@ -41,13 +41,13 @@ export const CHART_THEMES: Record<ResolvedTheme, ChartTheme> = {
     tooltipText: '#0f172a',
   },
   dark: {
-    grid: '#243049',
+    grid: '#1e293b',
     axis: '#94a3b8',
-    axisLine: '#475569',
-    cursor: '#1e293b',
+    axisLine: '#334155',
+    cursor: '#1a2438',
     label: '#cbd5e1',
-    tooltipBg: '#111a2e',
-    tooltipBorder: '#243049',
+    tooltipBg: '#1e293b',
+    tooltipBorder: '#334155',
     tooltipText: '#f1f5f9',
   },
 };

@@ -7,9 +7,13 @@
  * `:root` and overridden for the dark theme on `.dark` (Tailwind's class
  * strategy — the class is set on <html> before first paint, see index.html).
  *
- * Palette: indigo brand on slate neutrals. The application shell (sidebar) uses
- * its own `--color-sidebar-*` tokens so it stays a deep navy in both themes,
- * which is what gives the app its product chrome.
+ * Palette: indigo brand on slate neutrals. The application frame (sidebar and
+ * header) shares the card surface colour and sits on a slightly recessed canvas:
+ * white on cool grey in the light theme, slate-900 on slate-950 in the dark one.
+ *
+ * `--color-tone-*` are soft semantic tints (info / warning / success / danger /
+ * violet) used for KPI icon badges and status pills. Their hues match the
+ * status chart palette in src/utils/bugDisplay.ts.
  *
  * Colour tokens are stored as space-separated RGB channels so Tailwind's
  * opacity modifiers (e.g. `bg-overlay/50`) keep working. Chart tokens are
@@ -28,7 +32,7 @@
     --color-primary-soft-fg: 67 56 202;
 
     /* Surfaces */
-    --color-canvas: 241 245 249;
+    --color-canvas: 246 248 251;
     --color-surface: 255 255 255;
     --color-surface-muted: 248 250 252;
     --color-surface-hover: 241 245 249;
@@ -58,13 +62,30 @@
     --color-danger-surface: 254 242 242;
 
     /* Application sidebar */
-    --color-sidebar: 15 23 42;
-    --color-sidebar-muted: 30 41 59;
-    --color-sidebar-line: 30 41 59;
-    --color-sidebar-fg: 203 213 225;
-    --color-sidebar-fg-strong: 255 255 255;
-    --color-sidebar-active: 79 70 229;
-    --color-sidebar-active-fg: 255 255 255;
+    --color-sidebar: 255 255 255;
+    --color-sidebar-muted: 241 245 249;
+    --color-sidebar-line: 226 232 240;
+    --color-sidebar-fg: 71 85 105;
+    --color-sidebar-fg-strong: 15 23 42;
+    --color-sidebar-active: 224 231 255;
+    --color-sidebar-active-fg: 55 48 163;
+
+    /* Soft semantic tones (KPI icon badges, status pills) */
+    --color-tone-info: 239 246 255;
+    --color-tone-info-fg: 29 78 216;
+    --color-tone-info-line: 191 219 254;
+    --color-tone-warning: 255 251 235;
+    --color-tone-warning-fg: 180 83 9;
+    --color-tone-warning-line: 253 230 138;
+    --color-tone-success: 236 253 245;
+    --color-tone-success-fg: 4 120 87;
+    --color-tone-success-line: 167 243 208;
+    --color-tone-danger: 255 241 242;
+    --color-tone-danger-fg: 190 18 60;
+    --color-tone-danger-line: 254 205 211;
+    --color-tone-violet: 245 243 255;
+    --color-tone-violet-fg: 109 40 217;
+    --color-tone-violet-line: 221 214 254;
 
     /* Severity / priority / status badges */
     --color-badge-critical: 254 242 242;
@@ -96,9 +117,9 @@
     --color-overlay: 15 23 42;
 
     /* Charts (consumed by src/utils/chartTheme.ts) */
-    --chart-grid: #e2e8f0;
+    --chart-grid: #edf1f6;
     --chart-axis: #64748b;
-    --chart-axis-line: #cbd5e1;
+    --chart-axis-line: #e2e8f0;
     --chart-cursor: #f1f5f9;
     --chart-label: #334155;
     --chart-tooltip-bg: #ffffff;
@@ -113,18 +134,19 @@
     --color-primary: 129 140 248;
     --color-primary-hover: 165 180 252;
     --color-primary-fg: 15 23 42;
-    --color-primary-soft: 32 38 84;
+    --color-primary-soft: 32 39 82;
     --color-primary-soft-fg: 199 210 254;
 
     /* Surfaces */
-    --color-canvas: 11 17 32;
-    --color-surface: 17 26 46;
-    --color-surface-muted: 22 32 58;
+    --color-canvas: 2 6 23;
+    --color-surface: 15 23 42;
+    --color-surface-muted: 20 29 50;
     --color-surface-hover: 30 41 59;
 
-    /* Borders / dividers */
-    --color-line: 36 48 73;
-    --color-line-strong: 71 85 105;
+    /* Borders / dividers — kept close to the surface so outlines stay quiet on
+       the near-black canvas */
+    --color-line: 27 36 54;
+    --color-line-strong: 39 51 73;
 
     /* Foreground */
     --color-fg: 241 245 249;
@@ -147,13 +169,30 @@
     --color-danger-fg: 255 255 255;
 
     /* Application sidebar */
-    --color-sidebar: 13 21 38;
+    --color-sidebar: 15 23 42;
     --color-sidebar-muted: 30 41 59;
-    --color-sidebar-line: 36 48 73;
-    --color-sidebar-fg: 203 213 225;
-    --color-sidebar-fg-strong: 255 255 255;
-    --color-sidebar-active: 79 70 229;
-    --color-sidebar-active-fg: 255 255 255;
+    --color-sidebar-line: 27 36 54;
+    --color-sidebar-fg: 148 163 184;
+    --color-sidebar-fg-strong: 241 245 249;
+    --color-sidebar-active: 44 52 112;
+    --color-sidebar-active-fg: 224 231 255;
+
+    /* Soft semantic tones (KPI icon badges, status pills) */
+    --color-tone-info: 22 40 75;
+    --color-tone-info-fg: 147 197 253;
+    --color-tone-info-line: 29 57 107;
+    --color-tone-warning: 52 45 37;
+    --color-tone-warning-fg: 252 211 77;
+    --color-tone-warning-line: 89 66 32;
+    --color-tone-success: 15 49 56;
+    --color-tone-success-fg: 110 231 183;
+    --color-tone-success-line: 15 75 70;
+    --color-tone-danger: 52 29 50;
+    --color-tone-danger-fg: 253 164 175;
+    --color-tone-danger-line: 88 36 59;
+    --color-tone-violet: 35 34 75;
+    --color-tone-violet-fg: 196 181 253;
+    --color-tone-violet-line: 54 45 107;
 
     /* Severity / priority / status badges */
     --color-badge-critical: 76 29 29;
@@ -182,22 +221,27 @@
 
     /* Misc */
     --color-focus: 129 140 248;
-    --color-overlay: 2 6 16;
+    --color-overlay: 2 6 23;
 
     /* Charts (consumed by src/utils/chartTheme.ts) */
-    --chart-grid: #243049;
+    --chart-grid: #1e293b;
     --chart-axis: #94a3b8;
-    --chart-axis-line: #475569;
-    --chart-cursor: #1e293b;
+    --chart-axis-line: #334155;
+    --chart-cursor: #1a2438;
     --chart-label: #cbd5e1;
-    --chart-tooltip-bg: #111a2e;
-    --chart-tooltip-border: #243049;
+    --chart-tooltip-bg: #1e293b;
+    --chart-tooltip-border: #334155;
     --chart-tooltip-text: #f1f5f9;
   }
 
   body {
     background-color: rgb(var(--color-canvas));
     color: rgb(var(--color-fg));
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition:
+      background-color 150ms ease,
+      color 150ms ease;
   }
 
   /* A single visible focus indicator for every interactive element. Inputs add

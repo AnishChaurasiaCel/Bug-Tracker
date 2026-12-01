@@ -24,6 +24,16 @@ describe('StatusBadge', () => {
     expect(dot).toHaveStyle({ backgroundColor: STATUS_COLORS.light.OPEN });
   });
 
+  it('renders a tinted pill with the status dot in the pill variant', () => {
+    localStorage.setItem(THEME_STORAGE_KEY, 'light');
+    const { container } = renderWithProviders(<StatusBadge status="RESOLVED" variant="pill" />);
+
+    const pill = screen.getByText('Resolved');
+    expect(pill).toHaveClass('rounded-full', 'bg-tone-success', 'text-tone-success-fg');
+    const dot = container.querySelector('span[aria-hidden="true"]');
+    expect(dot).toHaveStyle({ backgroundColor: STATUS_COLORS.light.RESOLVED });
+  });
+
   it('uses the dark-theme status colour when the dark theme is active', () => {
     localStorage.setItem(THEME_STORAGE_KEY, 'dark');
     const { container } = renderWithProviders(<StatusBadge status="OPEN" />);

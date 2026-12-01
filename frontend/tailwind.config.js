@@ -7,6 +7,11 @@ export default {
   darkMode: 'class',
   theme: {
     extend: {
+      // Preflight's fallback for a bare `border` / `divide-*` is gray-200, which
+      // shows up as a near-white outline in the dark theme. Use the theme token.
+      borderColor: {
+        DEFAULT: token('--color-line'),
+      },
       colors: {
         primary: {
           DEFAULT: token('--color-primary'),
@@ -79,6 +84,33 @@ export default {
             DEFAULT: token('--color-badge-success'),
             fg: token('--color-badge-success-fg'),
             line: token('--color-badge-success-line'),
+          },
+        },
+        tone: {
+          info: {
+            DEFAULT: token('--color-tone-info'),
+            fg: token('--color-tone-info-fg'),
+            line: token('--color-tone-info-line'),
+          },
+          warning: {
+            DEFAULT: token('--color-tone-warning'),
+            fg: token('--color-tone-warning-fg'),
+            line: token('--color-tone-warning-line'),
+          },
+          success: {
+            DEFAULT: token('--color-tone-success'),
+            fg: token('--color-tone-success-fg'),
+            line: token('--color-tone-success-line'),
+          },
+          danger: {
+            DEFAULT: token('--color-tone-danger'),
+            fg: token('--color-tone-danger-fg'),
+            line: token('--color-tone-danger-line'),
+          },
+          violet: {
+            DEFAULT: token('--color-tone-violet'),
+            fg: token('--color-tone-violet-fg'),
+            line: token('--color-tone-violet-line'),
           },
         },
         toast: {

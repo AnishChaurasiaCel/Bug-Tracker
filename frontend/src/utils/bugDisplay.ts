@@ -34,22 +34,23 @@ export const STATUS_LABELS: Record<BugStatus, string> = {
   REOPENED: 'Reopened',
 };
 
-// Single-hue sequential ramp, ordinal: the most urgent slot carries the most
-// salience against its own surface. On a light surface that means darker =
-// more urgent; on a dark surface the ramp is inverted (lighter = more urgent),
-// otherwise P1 would recede into the background.
+// Urgency ramp (slate → amber → orange → red) that is also ordinal in
+// lightness, so it still reads correctly without hue: on a light surface darker
+// = more urgent; on a dark surface the ramp is inverted (lighter = more
+// urgent), otherwise P1 would recede into the background. Every slot clears
+// 3:1 against its own card surface.
 export const PRIORITY_COLORS: Record<ResolvedTheme, Record<BugPriority, string>> = {
   light: {
-    P4: '#a5b4fc',
-    P3: '#6366f1',
-    P2: '#4338ca',
-    P1: '#312e81',
+    P4: '#7b8ba3',
+    P3: '#c76a06',
+    P2: '#c2410c',
+    P1: '#b91c1c',
   },
   dark: {
-    P4: '#4338ca',
-    P3: '#6366f1',
-    P2: '#a5b4fc',
-    P1: '#e0e7ff',
+    P4: '#64748b',
+    P3: '#d97706',
+    P2: '#fb923c',
+    P1: '#fca5a5',
   },
 };
 

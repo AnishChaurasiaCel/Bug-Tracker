@@ -8,53 +8,33 @@ export interface DistributionDatum {
   color: string;
 }
 
-interface DistributionBarChartProps {
-  data: DistributionDatum[];
-  /** Accessible name; the per-category counts are appended automatically. */
-  title?: string;
-}
-
-export default function DistributionBarChart({ data, title = 'Distribution' }: DistributionBarChartProps) {
+export default function DistributionBarChart({ data }: { data: DistributionDatum[] }) {
   const chart = useChartTheme();
-  const summary = `${title}: ${data.map((d) => `${d.label} ${d.count}`).join(', ')}`;
 
   return (
-    <div role="img" aria-label={summary}>
-      <ResponsiveContainer width="100%" height={240}>
-        <BarChart data={data} barCategoryGap="24%" margin={{ top: 20, right: 4, bottom: 0, left: -12 }}>
-          <CartesianGrid vertical={false} stroke={chart.grid} strokeDasharray="4 4" />
-          <XAxis
-            dataKey="label"
-            tick={{ fill: chart.axis, fontSize: 12 }}
-            axisLine={{ stroke: chart.axisLine }}
-            tickLine={false}
-            tickMargin={8}
-            interval={0}
-          />
-          <YAxis allowDecimals={false} tick={{ fill: chart.axis, fontSize: 12 }} axisLine={false} tickLine={false} width={40} />
-          <Tooltip
-            cursor={{ fill: chart.cursor, radius: 6 }}
-            formatter={(value) => [value, 'Bugs']}
-            contentStyle={{
-              backgroundColor: chart.tooltipBg,
-              border: `1px solid ${chart.tooltipBorder}`,
-              borderRadius: 8,
-              boxShadow: '0 4px 12px rgb(0 0 0 / 0.08)',
-              color: chart.tooltipText,
-              fontSize: 12,
-              padding: '6px 10px',
-            }}
-            itemStyle={{ color: chart.tooltipText }}
-            labelStyle={{ color: chart.tooltipText, fontWeight: 600, marginBottom: 2 }}
-          />
-          <Bar dataKey="count" radius={[6, 6, 0, 0]} maxBarSize={44}>
-            {data.map((entry) => (
-              <Cell key={entry.key} fill={entry.color} />
-            ))}
-            <LabelList dataKey="count" position="top" offset={6} style={{ fill: chart.label, fontSize: 12, fontWeight: 600 }} />
-          </Bar>
-        </BarChart>
-      </ResponsiveContainer>
-    </div>
+    <ResponsiveContainer width="100%" height={240}>
+      <BarChart data={data} barCategoryGap="20%">
+        <CartesianGrid vertical={false} stroke={chart.grid} />
+        <XAxis dataKey="label" tick={{ fill: chart.axis, fontSize: 12 }} axisLine={{ stroke: chart.axisLine }} tickLine={false} />
+        <YAxis allowDecimals={false} tick={{ fill: chart.axis, fontSize: 12 }} axisLine={false} tickLine={false} width={32} />
+        <Tooltip
+          cursor={{ fill: chart.cursor }}
+          contentStyle={{
+            backgroundColor: chart.tooltipBg,
+            border: `1px solid ${chart.tooltipBorder}`,
+            borderRadius: 6,
+            color: chart.tooltipText,
+          }}
+          itemStyle={{ color: chart.tooltipText }}
+          labelStyle={{ color: chart.tooltipText }}
+        />
+        <Bar dataKey="count" radius={[4, 4, 0, 0]} maxBarSize={32}>
+          {data.map((entry) => (
+            <Cell key={entry.key} fill={entry.color} />
+          ))}
+          <LabelList dataKey="count" position="top" style={{ fill: chart.label, fontSize: 12 }} />
+        </Bar>
+      </BarChart>
+    </ResponsiveContainer>
   );
 }

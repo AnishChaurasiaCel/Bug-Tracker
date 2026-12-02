@@ -68,4 +68,27 @@ describe('BugsPage', () => {
     expect(screen.getByText('Core App')).toBeInTheDocument();
     expect(screen.getByText('Unassigned')).toBeInTheDocument();
   });
+
+  it('clears the search filter without affecting other filters when the clear button is clicked', async () => {
+    vi.mocked(bugApi.listBugs).mockResolvedValue({
+      bugs: [],
+      pagination: { page: 1, pageSize: 20, total: 0, totalPages: 1 },
+    });
+
+    renderWithProviders(<BugsPage />, { route: '/bugs' });
+    await screen.findByText('No bugs yet');
+
+    const searchBox = screen.getByPlaceholderText('Search by title or ID…');
+    await userEvent.type(searchBox, 'login');
+    await userEvent.keyboard('{Enter}');
+
+    expect(await screen.findByRole('button', { name: 'Clear search' })).toBeInTheDocument();
+    expect(bugApi.listBugs).toHaveBeenLastCalledWith(expect.objectContaining({ search: 'login' }));
+
+    await userEvent.click(screen.getByRole('button', { name: 'Clear search' }));
+
+    expect(searchBox).toHaveValue('');
+    expect(screen.queryByRole('button', { name: 'Clear search' })).not.toBeInTheDocument();
+    expect(bugApi.listBugs).toHaveBeenLastCalledWith(expect.objectContaining({ search: undefined }));
+  });
 });

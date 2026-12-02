@@ -1,6 +1,6 @@
 import { FormEvent, useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { ArrowDown, ArrowUp, ArrowUpDown, Bug as BugIcon, Plus, Trash2 } from 'lucide-react';
+import { ArrowDown, ArrowUp, ArrowUpDown, Bug as BugIcon, Plus, Trash2, X } from 'lucide-react';
 import { listBugs, deleteBug, getBug } from '../services/bugApi';
 import { listProjects } from '../services/projectApi';
 import { listUsers } from '../services/userApi';
@@ -109,6 +109,11 @@ export default function BugsPage() {
     updateFilter('search', searchInput);
   }
 
+  function handleClearSearch() {
+    setSearchInput('');
+    updateFilter('search', '');
+  }
+
   function handleClearFilters() {
     setSearchInput('');
     setFilters(DEFAULT_FILTERS);
@@ -184,13 +189,25 @@ export default function BugsPage() {
 
       <div className="flex flex-wrap items-center gap-2 rounded-lg border border-line bg-surface p-3">
         <form onSubmit={handleSearchSubmit} className="flex items-center gap-2">
-          <input
-            type="text"
-            placeholder="Search by title or ID…"
-            value={searchInput}
-            onChange={(e) => setSearchInput(e.target.value)}
-            className="w-56 rounded-md border border-line-strong bg-surface px-3 py-1.5 text-sm text-fg placeholder:text-fg-subtle focus:border-focus focus:outline-none focus:ring-1 focus:ring-focus"
-          />
+          <div className="relative">
+            <input
+              type="text"
+              placeholder="Search by title or ID…"
+              value={searchInput}
+              onChange={(e) => setSearchInput(e.target.value)}
+              className="w-56 rounded-md border border-line-strong bg-surface py-1.5 pl-3 pr-7 text-sm text-fg placeholder:text-fg-subtle focus:border-focus focus:outline-none focus:ring-1 focus:ring-focus"
+            />
+            {(searchInput || filters.search) && (
+              <button
+                type="button"
+                onClick={handleClearSearch}
+                aria-label="Clear search"
+                className="absolute inset-y-0 right-1.5 flex items-center text-fg-subtle hover:text-fg-muted"
+              >
+                <X size={14} />
+              </button>
+            )}
+          </div>
           <button type="submit" className="rounded-md border border-line-strong px-3 py-1.5 text-sm text-fg-muted hover:bg-surface-hover">
             Search
           </button>

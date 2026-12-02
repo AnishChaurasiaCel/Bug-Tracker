@@ -14,9 +14,15 @@ interface DistributionBarChartProps {
   title?: string;
 }
 
+/** A count's share of the chart total as a whole percentage; 0% when the total is 0. */
+function formatShare(count: number, total: number): string {
+  return `${total > 0 ? Math.round((count / total) * 100) : 0}%`;
+}
+
 export default function DistributionBarChart({ data, title = 'Distribution' }: DistributionBarChartProps) {
   const chart = useChartTheme();
-  const summary = `${title}: ${data.map((d) => `${d.label} ${d.count}`).join(', ')}`;
+  const total = data.reduce((sum, d) => sum + d.count, 0);
+  const summary = `${title}: ${data.map((d) => `${d.label} ${d.count} (${formatShare(d.count, total)})`).join(', ')}`;
 
   return (
     <div role="img" aria-label={summary}>
@@ -34,7 +40,7 @@ export default function DistributionBarChart({ data, title = 'Distribution' }: D
           <YAxis allowDecimals={false} tick={{ fill: chart.axis, fontSize: 12 }} axisLine={false} tickLine={false} width={40} />
           <Tooltip
             cursor={{ fill: chart.cursor, radius: 6 }}
-            formatter={(value) => [value, 'Bugs']}
+            formatter={(value) => [`${value} (${formatShare(Number(value), total)})`, 'Bugs']}
             contentStyle={{
               backgroundColor: chart.tooltipBg,
               border: `1px solid ${chart.tooltipBorder}`,

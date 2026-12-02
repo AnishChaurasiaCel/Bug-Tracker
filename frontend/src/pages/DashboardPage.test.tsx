@@ -64,6 +64,10 @@ describe('DashboardPage', () => {
     // Open (2) and Resolved (2) are each 40% of the 5 total.
     expect(screen.getAllByText('40% of all bugs')).toHaveLength(2);
     expect(screen.getByText('20% of all bugs')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /^Bug priority distribution:/ })).toHaveAttribute(
+      'aria-label',
+      'Bug priority distribution: P1 - Critical 1 (20%), P2 - High 2 (40%), P3 - Medium 1 (20%), P4 - Low 1 (20%)',
+    );
   });
 
   it('renders recent bugs as links to their detail page with a status pill', async () => {

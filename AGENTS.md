@@ -1,134 +1,218 @@
 # AGENTS.md
 
-Instructions for AI coding agents working in this repository.
+Instructions for AI coding agents working in this repository. These guidelines describe how the project currently works. If anything doesn't match the actual code, trust the code and point out the difference.
 
-## 1. Stack
+## 1. Project Overview
 
-This is a two-package monorepo: a React frontend and an Express backend, talking over a JSON REST API.
+This is a full-stack bug tracking application. Users can register, log in, create and manage projects, add project members, report bugs, update bug status, severity and priority, assign bugs, add comments, view bug history and track statistics through the dashboard.
 
-**Frontend** (`frontend/`)
-- **React** 18.3, **TypeScript** 5.6 (`strict: true`), **Vite** 5.4 via `@vitejs/plugin-react`.
-- **Tailwind CSS** for styling, **React Router** (`react-router-dom`) for client-side routing, **Axios** for HTTP, **Recharts** for dashboard charts, **Lucide React** for icons.
-- No other state-management library — use React's built-in `useState`/`useContext`.
+- The repository contains two separate npm packages: `frontend/` and `backend/`.
+- Each package has its own `package.json` and `package-lock.json`.
+- Run commands from the relevant package directory.
+- All registered users have the same permissions. There are no user roles.
+- Bugs do not support file attachments.
 
-**Backend** (`backend/`)
-- **Node.js**, **Express**, **TypeScript** (`strict: true`).
-- **PostgreSQL** via **Prisma ORM** (`backend/prisma/schema.prisma` is the single source of truth for the data model — use migrations, never hand-edit the database).
-- **JWT** for authentication. **Zod** for request validation.
-- `bcrypt` for password hashing.
+## 2. Technology Stack
 
-**Local infra**
-- `docker-compose.yml` at the repo root runs PostgreSQL for local development.
+### Frontend
+- React 18.3
+- TypeScript 5.6 with strict mode enabled.
+- Vite 5.4.
+- React Router 6.
+- Axios 1.
+- Recharts 2.
+- Lucide React.
+- Tailwind CSS 3.4.
+- Vitest 2 and React Testing Library.
 
-Project layout:
-```
-frontend/
-  src/
-    components/   Reusable, route-agnostic UI components
-    pages/        One component per route
-    layouts/       Page chrome (e.g. AppLayout: sidebar + topbar)
-    services/      Axios instance and API call wrappers
-    hooks/         Custom React hooks
-    types/         Shared TS interfaces/enums mirroring the Prisma models
-    utils/
-backend/
-  src/
-    controllers/   Request/response handling only — no business logic
-    services/      Business logic, Prisma queries
-    routes/        Express route definitions
-    middleware/    Auth, error handling, etc.
-    validators/    Zod schemas
-    config/        Env loading, Prisma client singleton
-    utils/
-  prisma/
-    schema.prisma
-    seed.ts
-```
+### Backend
+- Node.js and Express 4.
+- TypeScript 5.6 with strict mode enabled.
+- PostgreSQL 16.
+- Prisma 5.
+- JWT authentication.
+- Bcrypt for password hashing.
+- Zod 3 for request validation.
+- Vitest 5 and Supertest.
 
-## 2. Important product decisions (deviations from a typical bug tracker)
+### Infrastructure
+- Docker Compose runs PostgreSQL 16 locally.
+- Environment variable examples are available in `backend/.env.example` and `frontend/.env.example`.
 
-- **No user roles.** Every registered user has identical permissions. Do not add a `role` field to the `User` model or any role-based authorization middleware unless the user explicitly asks for it.
-- **No file attachments.** Bugs do not support file/attachment uploads. Do not add an `Attachment` model or upload endpoints/UI unless the user explicitly asks for it.
+## 3. Project Structure
 
-## 3. Conventions
+### Frontend
 
-**React component conventions**
-- Function components only, default-exported.
-- One page component per route under `src/pages/`; shared chrome (sidebar/topbar) lives in `src/layouts/`.
-- Derive what to render from a single `status` state variable (`'idle' | 'loading' | 'success' | 'error'`) rather than multiple overlapping booleans for any async flow, consistent with the original single-page app this project replaced.
+- `src/main.tsx` - Application entry point and provider setup.
+- `src/App.tsx` - Application routes and protected routes.
+- `src/components/` - Reusable UI components.
+- `src/context/` - Authentication, theme and toast contexts.
+- `src/hooks/` - Custom React hooks.
+- `src/layouts/` - Shared application layouts.
+- `src/pages/` - Page components.
+- `src/services/` - API services and shared Axios configuration.
+- `src/types/` - Shared TypeScript types.
+- `src/utils/` - Helper functions and utilities.
+- `src/test/` - Test setup and shared testing utilities.
+- `src/index.css` - Light and dark theme design tokens.
 
-**TypeScript guidelines**
-- `strict` mode is on in both `frontend/` and `backend/` — do not add `any`, non-null assertions, or `@ts-ignore` to work around type errors.
-- Keep the shared types in `frontend/src/types/index.ts` in sync with `backend/prisma/schema.prisma` — they describe the same entities.
-- Use string-literal unions (e.g. `type BugStatus = 'OPEN' | 'IN_PROGRESS' | ...`) for finite state, not enums, on the frontend. Prisma `enum`s are fine in `schema.prisma` since Prisma generates the matching TS union for you.
+### Backend
 
-**Backend conventions**
-- Controllers only parse the request, call a service, and shape the response — all business logic and Prisma queries live in `services/`.
-- Validate all request input with Zod in `validators/` before it reaches a service.
-- Access the database only through the Prisma client singleton in `src/config/prisma.ts`.
-- Return a consistent response shape and correct HTTP status codes; centralize error handling in middleware rather than try/catch-and-format in every controller.
+- `src/app.ts` - Express application setup.
+- `src/server.ts` - Starts the server.
+- `src/config/` - Environment and Prisma configuration.
+- `src/routes/` - API routes.
+- `src/controllers/` - Request handling and responses.
+- `src/services/` - Business logic and database queries.
+- `src/validators/` - Zod validation schemas.
+- `src/middleware/` - Authentication, validation and error handling.
+- `src/utils/` - Shared helpers and utilities.
+- `prisma/schema.prisma` - Database schema.
+- `prisma/migrations/` - Database migrations.
+- `prisma/seed.ts` - Sample database data.
 
-**Error handling practices (frontend)**
-- Async calls are wrapped in `try/catch`; failures are normalized to a string via `err instanceof Error ? err.message : 'Something went wrong.'` before being stored in state.
-- Errors are surfaced in the UI (e.g. `role="alert"`), not swallowed or only logged to the console.
+## 4. Architecture and Data Flow
 
-## 4. Boundaries
+The application follows this request flow:
 
-- Do not introduce dependencies beyond what's listed in Section 1 without explicit permission.
-- Do not add roles/RBAC or file attachments — see Section 2.
-- Do not modify unrelated files. Changes should be scoped to the file(s) relevant to the task.
-- Do not change API contracts (request/response shapes, Prisma model fields) without permission.
-- Do not hand-edit the database — use `prisma migrate`.
-- Do not generate the whole application in one step — follow the phased roadmap in [README.md](README.md); confirm a phase works before starting the next.
+`Page/Component → API Service → Axios → API Route → Middleware → Controller → Service → Prisma → PostgreSQL`
 
-## 5. Tests
+- Frontend API calls should go through the existing service wrappers.
+- Backend controllers handle requests and responses.
+- Business logic and database queries belong in the service layer.
+- Prisma is used for database operations.
+- Zod handles request validation.
+- JWT is used for authentication.
+- The frontend stores authentication tokens in localStorage.
+- Shared frontend state is managed through React contexts.
+- Server data is generally managed using page-level state.
 
-Both packages have a Vitest suite. Do not invent test commands beyond what's below.
+### API Response Format
 
-**Commands that actually exist:**
+Successful responses use:
+
+`{ success: true, data }`
+
+Errors use:
+
+`{ success: false, error: { message, details? } }`
+
+Follow the existing response format when adding or modifying API functionality.
+
+### Theming
+
+- The application supports light and dark themes.
+- Theme colors are defined using CSS variables in `src/index.css`.
+- Tailwind uses semantic color tokens.
+- Reuse the existing theme utilities and chart theme helpers.
+
+## 5. Coding Conventions
+
+### General
+
+- Follow the existing TypeScript patterns.
+- Keep TypeScript strict mode enabled.
+- Avoid `any`, non-null assertions and `@ts-ignore`.
+- Remove unused variables and imports.
+- Follow the naming conventions already used in the project.
+
+### Frontend
+
+- Use function components.
+- Keep page components inside `src/pages/`.
+- Put reusable components inside `src/components/`.
+- Use existing API service wrappers for HTTP requests.
+- Do not create additional Axios instances or use `fetch`.
+- Handle API errors using `getErrorMessage()` from `utils/errors.ts`.
+- Display errors through the existing UI error handling or toast system.
+- Use string-literal unions instead of TypeScript enums.
+- Keep frontend types in sync with the backend schema and API responses.
+- Use semantic Tailwind color classes instead of raw palette classes.
+- Use icons from `lucide-react`.
+- Follow the existing loading, success and error state patterns.
+
+### Backend
+
+- Keep controllers focused on request handling and responses.
+- Put business logic and Prisma queries inside `services/`.
+- Use the existing Prisma client singleton.
+- Handle expected errors using `AppError`.
+- Validate request data using Zod schemas.
+- Apply validation through the existing middleware.
+- Never expose `passwordHash` in API responses.
+- Read environment configuration through `config/env.ts`.
+
+## 6. Development Guidelines
+
+Before making changes:
+
+- Read the relevant files and understand how they work.
+- Check how the existing functionality is connected to other parts of the application.
+- Look at similar implementations before introducing a new pattern.
+- Understand the impact of the change before editing.
+
+While implementing:
+
+- Keep changes small and focused.
+- Avoid unnecessary refactoring.
+- Reuse existing components, services and utilities.
+- Don't introduce new patterns when an existing one already solves the problem.
+- Implement larger features in smaller steps.
+- Make sure each step builds and passes the relevant tests.
+
+For database changes:
+
+- Use Prisma migrations.
+- Keep the schema, generated migration and frontend types consistent.
+- Do not manually edit existing migration files.
+
+## 7. Boundaries and Restrictions
+
+- Do not introduce user roles or role-based access control unless explicitly requested.
+- Do not add file attachments or upload functionality unless explicitly requested.
+- Do not add dependencies without permission.
+- Do not change API contracts without permission.
+- Do not modify database schemas without understanding the impact.
+- Do not make unrelated changes.
+- Do not modify `.env` files or expose secrets.
+- Do not remove existing test-environment configurations without a replacement.
+- Preserve existing application behavior unless the task requires changing it.
+
+## 8. Testing Guidelines
+
+Both frontend and backend use Vitest.
+
+### Backend Testing
+
+- Tests are located alongside the code they cover.
+- Mock Prisma instead of connecting to a real database.
+- Use Supertest for API and route-level tests.
+- Import `src/app.ts` for route tests.
+- Do not import `src/server.ts` in tests.
+
+### Frontend Testing
+
+- Use React Testing Library.
+- Mock the relevant API service modules.
+- Use `src/test/renderWithProviders.tsx` to render components with the required providers.
+- Follow the existing test setup and mocking patterns.
+- Keep theme and dark-mode tests passing when making styling changes.
+
+For new functionality:
+
+- Test successful scenarios.
+- Test error scenarios.
+- Cover important edge cases.
+- Add or update tests alongside the implementation.
+
+## 9. Build and Validation
+
+Run commands from the relevant package directory.
+
+### Frontend
+
 ```bash
-# frontend/
-npm install
-npm run dev      # Vite dev server, http://localhost:5173
-npm run build     # tsc -b && vite build
-npm test          # Vitest + React Testing Library (jsdom)
-
-# backend/
-npm install
-npm run dev              # tsx watch src/server.ts, http://localhost:4000
-npm run build             # tsc -b
-npm test                  # Vitest + Supertest (Prisma client is mocked — no live DB needed)
-npx prisma migrate dev    # apply schema changes (requires postgres running via docker compose)
-npx prisma db seed        # seed sample data
-```
-
-**Testing conventions:**
-- Backend tests mock `../config/prisma` (and `bcrypt`/`jsonwebtoken` where relevant) with `vi.mock` rather than hitting a real database — keep new service/route tests consistent with that pattern (see `src/services/*.test.ts`, `src/app.test.ts`).
-- `backend/src/app.ts` exports the Express app with no side effects; `src/server.ts` is the only place that calls `app.listen`. Import `app.ts` (never `server.ts`) in tests, so Supertest doesn't bind a real port.
-- Frontend component tests mock the relevant `services/*Api.ts` module and render through `src/test/renderWithProviders.tsx` (wraps `MemoryRouter` + `ToastProvider` + `AuthProvider`).
-- `frontend/src/test/setup.ts` patches `localStorage` and polyfills `ResizeObserver` for jsdom, and calls RTL's `cleanup()` after each test (there's no `test.globals = true`, so this isn't automatic) — don't remove these without a replacement.
-- Run `npm run build` in whichever package(s) you touched — it must pass with no errors (test files are included in the `tsc` type-check).
-- For backend changes touching the schema, also run `npx prisma validate` and `npx prisma migrate dev`.
-- For UI-affecting changes, also run `npm run dev` in `frontend/` and manually verify the affected flow in a browser.
-
-## 6. AI Agent Collaboration
-
-This project uses specialized Claude Code subagents.
-
-### Bug Fix Agent
-- Responsible for investigating and fixing reported bugs.
-- Must identify the root cause before implementation.
-- Must preserve existing API contracts.
-- Must keep changes minimal.
-
-### Testing Agent
-- Responsible for identifying testing scenarios.
-- Must validate success, failure and edge cases.
-- Must report actual test execution results.
-- Must not modify application code unless explicitly requested.
-
-### Collaboration Rules
-- All agents must follow this AGENTS.md.
-- Agents must respect project boundaries, including the "no roles / no attachments" decisions in Section 2.
-- Agents must not introduce dependencies without permission.
-- Agents must not modify unrelated files.
+npm run dev
+npm run build
+npm run preview
+npm test

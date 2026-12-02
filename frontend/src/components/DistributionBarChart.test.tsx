@@ -18,6 +18,14 @@ describe('DistributionBarChart', () => {
     expect(screen.getByRole('img')).toHaveAttribute('aria-label', 'Priority: P1 0 (0%), P2 0 (0%)');
   });
 
+  it('uses fullLabel in the accessible summary when provided', () => {
+    renderWithProviders(
+      <DistributionBarChart title="Priority" data={[{ ...datum('P1', 1), fullLabel: 'P1 - Critical' }, datum('P2', 1)]} />,
+    );
+
+    expect(screen.getByRole('img')).toHaveAttribute('aria-label', 'Priority: P1 - Critical 1 (50%), P2 1 (50%)');
+  });
+
   it('renders with no data', () => {
     renderWithProviders(<DistributionBarChart title="Empty" data={[]} />);
 

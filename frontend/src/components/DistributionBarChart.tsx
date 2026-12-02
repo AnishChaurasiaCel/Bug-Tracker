@@ -4,6 +4,8 @@ import { useChartTheme } from '../hooks/useChartTheme';
 export interface DistributionDatum {
   key: string;
   label: string;
+  /** Longer name for the tooltip and accessible summary when the axis `label` is abbreviated. */
+  fullLabel?: string;
   count: number;
   color: string;
 }
@@ -22,7 +24,8 @@ function formatShare(count: number, total: number): string {
 export default function DistributionBarChart({ data, title = 'Distribution' }: DistributionBarChartProps) {
   const chart = useChartTheme();
   const total = data.reduce((sum, d) => sum + d.count, 0);
-  const summary = `${title}: ${data.map((d) => `${d.label} ${d.count} (${formatShare(d.count, total)})`).join(', ')}`;
+  const summary = `${title}: ${data.map((d) => `${d.fullLabel ?? d.label} ${d.count} (${formatShare(d.count, total)})`).join(', ')}`;
+  const fullLabelOf = (label: string) => data.find((d) => d.label === label)?.fullLabel ?? label;
 
   return (
     <div role="img" aria-label={summary}>
@@ -41,6 +44,7 @@ export default function DistributionBarChart({ data, title = 'Distribution' }: D
           <Tooltip
             cursor={{ fill: chart.cursor, radius: 6 }}
             formatter={(value) => [`${value} (${formatShare(Number(value), total)})`, 'Bugs']}
+            labelFormatter={(label) => fullLabelOf(String(label))}
             contentStyle={{
               backgroundColor: chart.tooltipBg,
               border: `1px solid ${chart.tooltipBorder}`,

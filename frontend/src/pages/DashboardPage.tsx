@@ -77,6 +77,7 @@ export default function DashboardPage() {
   const priorityChartData: DistributionDatum[] = summary.priorityDistribution.map((d) => ({
     key: d.priority,
     label: d.priority,
+    fullLabel: PRIORITY_LABELS[d.priority],
     count: d.count,
     color: priorityColors[d.priority],
   }));
